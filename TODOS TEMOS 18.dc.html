@@ -1,0 +1,2516 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-512.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="18">
+<meta name="theme-color" content="#000000">
+<script src="supabase-config.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Instrument+Serif:wght@400&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;padding:0;background:#000;font-family:Archivo,'Helvetica Neue',sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#FF1E1E;text-decoration:none}a:hover{color:#ff5252}
+::-webkit-scrollbar{width:0;height:0}
+input,button{font-family:Archivo,sans-serif}
+input::placeholder{color:#4E4E54}
+@keyframes tt18-mark{0%{opacity:0;filter:blur(6px);transform:scale(1.10)}70%{opacity:.55;filter:blur(1.5px);transform:scale(1.02)}94%{opacity:1;filter:blur(0);transform:scale(1)}97%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.01)}}
+@keyframes tt18-line{0%{transform:scaleX(0);opacity:0}18%{opacity:1}52%{transform:scaleX(1);opacity:1}78%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+@keyframes tt18-veil{0%{opacity:1}10%{opacity:0}93%{opacity:0}100%{opacity:1}}
+@keyframes tt18-load{from{width:0}to{width:100%}}
+@keyframes tt18-up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes tt18-sheet{from{transform:translateY(100%)}to{transform:translateY(0)}}
+@keyframes tt18-fade{from{opacity:0}to{opacity:1}}
+@keyframes tt18-pop{0%{opacity:0;transform:scale(.9)}60%{transform:scale(1.02)}100%{opacity:1;transform:scale(1)}}
+</style>
+</helmet>
+
+<div style="position:relative;width:100%;min-height:100dvh;background:#000;color:#fff;font-family:Archivo,sans-serif;overflow-x:hidden">
+
+<sc-if value="{{ showSplash }}" hint-placeholder-val="{{ false }}">
+<div style="position:fixed;inset:0;z-index:90;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px">
+<img src="logo-oficial.png" alt="Todos Temos Dezoito" style="height:38dvh;max-height:340px;width:auto;animation:tt18-mark 4.5s cubic-bezier(.4,0,.2,1) forwards">
+<div style="width:132px;height:2px;background:rgba(255,255,255,.14);overflow:hidden;animation:tt18-fade .8s ease both">
+<div style="height:100%;background:#FF1E1E;animation:tt18-load 4.25s cubic-bezier(.3,0,.2,1) forwards"></div>
+</div>
+<div style="position:absolute;inset:0;background:#000;pointer-events:none;animation:tt18-veil 4.5s ease forwards"></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ showLogin }}" hint-placeholder-val="{{ false }}">
+<div style="position:fixed;inset:0;z-index:80;background:#000 url('{{ capaSrc }}') {{ capaPos }}/cover no-repeat;display:flex;flex-direction:{{ loginDir }};overflow-y:auto;overflow-x:hidden;animation:tt18-fade .3s ease both">
+
+<div style="flex:{{ artFlex }};min-height:{{ artMin }};pointer-events:none"></div>
+
+<div style="flex:none;width:{{ formW }};max-width:100%;box-sizing:border-box;display:flex;flex-direction:column;padding:{{ formPad }};background:{{ formBg }}">
+<div style="width:100%;max-width:380px;margin:auto">
+
+
+<sc-if value="{{ pedindoCodigo }}" hint-placeholder-val="{{ false }}">
+<div style="border:1px solid rgba(255,255,255,.12);background:#0C0C0E;border-radius:16px;padding:17px">
+<div style="display:flex;align-items:center;gap:10px">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF1E1E" stroke-width="2" stroke-linecap="round" style="flex:none"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg>
+<span style="font:700 14px/1 Archivo,sans-serif">Confirme seu e-mail</span>
+</div>
+<div style="font:500 11.5px/1.55 Archivo,sans-serif;color:#8A8A90;margin-top:10px;text-wrap:pretty">{{ codigoAviso }}</div>
+<button onClick="{{ reenviar }}" style="margin-top:11px;border:none;background:none;color:#FF1E1E;font:700 11.5px/1 Archivo,sans-serif;cursor:pointer;padding:0">Não recebi — enviar de novo</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ pedindoSenha }}" hint-placeholder-val="{{ true }}">
+<label style="display:block">
+<span style="display:block;font:600 9px/1 Archivo,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#77777C;margin-bottom:7px">E-mail</span>
+<input value="{{ email }}" onChange="{{ setEmail }}" type="email" autocomplete="email" placeholder="nome@empresa.com" style="width:100%;box-sizing:border-box;height:48px;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:#0C0C0E;color:#fff;font:500 15px/1 Archivo,sans-serif;padding:0 15px;outline:none">
+</label>
+<label style="display:block;margin-top:10px">
+<span style="display:block;font:600 9px/1 Archivo,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#77777C;margin-bottom:7px">Senha</span>
+<input value="{{ senha }}" onChange="{{ setSenha }}" type="password" autocomplete="current-password" placeholder="{{ senhaPh }}" style="width:100%;box-sizing:border-box;height:48px;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:#0C0C0E;color:#fff;font:500 15px/1 Archivo,sans-serif;padding:0 15px;outline:none">
+</label>
+</sc-if>
+<sc-if value="{{ loginError }}" hint-placeholder-val="{{ false }}">
+<div style="font:600 11.5px/1.4 Archivo,sans-serif;color:#FF5252;margin-top:9px">{{ loginError }}</div>
+</sc-if>
+<sc-if value="{{ bootErro }}" hint-placeholder-val="{{ false }}">
+<div style="font:600 11.5px/1.4 Archivo,sans-serif;color:#E0A430;margin-top:9px">{{ bootErro }}</div>
+</sc-if>
+<button onClick="{{ loginGoogle }}" style="width:100%;margin-top:14px;height:50px;border-radius:14px;border:none;background:#FF1E1E;color:#fff;font:700 14.5px/1 Archivo,sans-serif;cursor:pointer">{{ loginCta }}</button>
+<sc-if value="{{ pedindoCodigo }}" hint-placeholder-val="{{ false }}">
+<button onClick="{{ toggleConta }}" style="width:100%;margin-top:8px;height:44px;border-radius:14px;border:1px solid rgba(255,255,255,.13);background:none;color:#B9B9BE;font:600 12px/1 Archivo,sans-serif;cursor:pointer">Usar outro e-mail</button>
+</sc-if>
+<div style="display:flex;align-items:center;gap:10px;margin-top:15px">
+<span style="flex:1;height:1px;background:rgba(255,255,255,.09)"></span>
+<span style="font:600 9px/1 Archivo,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#4E4E54">Segurança</span>
+<span style="flex:1;height:1px;background:rgba(255,255,255,.09)"></span>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px;margin-top:12px">
+<div style="display:flex;gap:9px;align-items:flex-start">
+<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#5E5E64" stroke-width="2" stroke-linecap="round" style="flex:none;margin-top:1px"><path d="M12 3l7 3v6c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9V6z"></path></svg>
+<span style="font:500 10.5px/1.4 Archivo,sans-serif;color:#77777C">Primeiro acesso: use o e-mail cadastrado pelo administrador e crie sua senha.</span></div>
+<div style="display:flex;gap:9px;align-items:flex-start">
+<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#5E5E64" stroke-width="2" stroke-linecap="round" style="flex:none;margin-top:1px"><rect x="4" y="10" width="16" height="10" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg>
+<span style="font:500 10.5px/1.4 Archivo,sans-serif;color:#77777C">A sessão fica ativa até você sair, mesmo reiniciando o aparelho.</span></div>
+</div>
+
+</div>
+</div>
+</div>
+</sc-if>
+
+<div style="max-width:520px;margin:0 auto;min-height:100dvh;position:relative;visibility:{{ appVis }}">
+
+<div style="position:fixed;top:0;left:0;right:0;z-index:20;background:rgba(4,4,5,.66);backdrop-filter:blur(26px) saturate(180%);-webkit-backdrop-filter:blur(26px) saturate(180%);border-bottom:1px solid rgba(255,255,255,.07)">
+<div style="max-width:520px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px 14px">
+<div style="display:flex;align-items:center;gap:12px;min-width:0">
+<img src="logo-oficial.png" alt="Todos Temos Dezoito" style="flex:none;height:44px;width:auto;display:block">
+<div style="min-width:0">
+<div style="font:700 15px/1.15 Archivo,sans-serif;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ greeting }}</div>
+<div style="font:500 10px/1.3 Archivo,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#6E6E74;margin-top:3px">{{ roleLabel }}</div>
+</div>
+</div>
+<button onClick="{{ openNotifs }}" style="position:relative;flex:none;width:42px;height:42px;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:#0C0C0E;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer">
+<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.7 21a2 2 0 0 1-3.4 0"></path></svg>
+<sc-if value="{{ hasUnread }}" hint-placeholder-val="{{ false }}">
+<span style="position:absolute;top:-5px;right:-5px;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:#FF1E1E;color:#fff;font:700 10px/19px Archivo,sans-serif;text-align:center;border:2px solid #0A0A0B">{{ unread }}</span>
+</sc-if>
+</button>
+</div>
+</div>
+
+<div style="padding:88px 20px 120px">
+
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+<div style="animation:tt18-up .3s ease both">
+
+<sc-if value="{{ hasGoal }}" hint-placeholder-val="{{ false }}">
+<div style="background:#0C0C0E;border:1px solid rgba(255,255,255,.09);border-radius:20px;padding:18px 18px 20px">
+<div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px">
+<span style="font:600 10px/1 Archivo,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#77777C">{{ metaLabel }}</span>
+<span style="font:700 11px/1 Archivo,sans-serif;color:#FF1E1E">{{ metaPct }}</span>
+</div>
+<div style="display:flex;align-items:baseline;gap:8px;margin-top:12px">
+<span style="font:800 34px/1 Archivo,sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums">{{ metaAtual }}</span>
+<span style="font:500 13px/1 Archivo,sans-serif;color:#77777C">de {{ metaAlvo }}</span>
+</div>
+<div style="margin-top:14px;height:6px;border-radius:3px;background:rgba(255,255,255,.09);overflow:hidden">
+<div style="height:100%;border-radius:3px;background:#FF1E1E;transition:width .4s ease;width:{{ metaPct }}"></div>
+</div>
+<div style="margin-top:11px;font:500 12px/1.4 Archivo,sans-serif;color:#8A8A90">{{ metaResto }}</div>
+</div>
+</sc-if>
+<sc-if value="{{ mostrarDefinirMeta }}" hint-placeholder-val="{{ false }}">
+<button onClick="{{ openGoal }}" style="width:100%;text-align:left;background:#0C0C0E;border:1px dashed rgba(255,255,255,.16);border-radius:20px;padding:20px;color:#fff;cursor:pointer">
+<div style="font:600 14.5px/1.3 Archivo,sans-serif">Nenhuma meta definida</div>
+<div style="font:500 12px/1.45 Archivo,sans-serif;color:#77777C;margin-top:6px">Defina a meta do mês para acompanhar quanto falta.</div>
+<div style="font:700 12.5px/1 Archivo,sans-serif;color:#FF1E1E;margin-top:12px">Definir meta →</div>
+</button>
+</sc-if>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
+<div style="background:#0C0C0E;border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:14px">
+<div style="font:600 10px/1 Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#77777C">Leads ativos</div>
+<div style="font:700 24px/1 Archivo,sans-serif;margin-top:9px;font-variant-numeric:tabular-nums">{{ kpiLeads }}</div>
+</div>
+<div style="background:#0C0C0E;border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:14px">
+<div style="font:600 10px/1 Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#77777C">Pipeline</div>
+<div style="font:700 24px/1 Archivo,sans-serif;margin-top:9px;font-variant-numeric:tabular-nums">{{ kpiPipeline }}</div>
+</div>
+<div style="background:#0C0C0E;border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:14px">
+<div style="font:600 10px/1 Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#77777C">Vendas no mês</div>
+<div style="font:700 24px/1 Archivo,sans-serif;margin-top:9px;font-variant-numeric:tabular-nums">{{ kpiVendas }}</div>
+</div>
+<div style="background:#0C0C0E;border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:14px">
+<div style="font:600 10px/1 Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#77777C">Conversão</div>
+<div style="font:700 24px/1 Archivo,sans-serif;margin-top:9px;font-variant-numeric:tabular-nums">{{ kpiConv }}</div>
+</div>
+</div>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
+<button onClick="{{ openNewLead }}" style="grid-column:span 2;height:54px;border-radius:16px;border:none;background:#FF1E1E;color:#fff;font:700 15px/1 Archivo,sans-serif;letter-spacing:-.01em;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px" style-active="transform:scale(.985)">
+<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>Novo lead</button>
+<sc-if value="{{ podeImportar }}" hint-placeholder-val="{{ false }}">
+<button onClick="{{ openImport }}" style="width:100%;height:50px;border-radius:16px;border:1px solid rgba(255,255,255,.13);background:#0C0C0E;color:#fff;font:600 13px/1 Archivo,sans-serif;cursor:pointer">Importar planilha</button>
+</sc-if>
+<button onClick="{{ openSale }}" style="height:50px;border-radius:16px;border:1px solid rgba(255,255,255,.13);background:#0C0C0E;color:#fff;font:600 13px/1 Archivo,sans-serif;cursor:pointer">Registrar venda</button>
+</div>
+
+<div style="display:flex;align-items:baseline;justify-content:space-between;margin:26px 0 12px">
+<span style="font:700 15px/1 Archivo,sans-serif;letter-spacing:-.01em">Próximas ações</span>
+<span style="font:600 11px/1 Archivo,sans-serif;color:#77777C">{{ followCount }}</span>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{ followToday }}" as="f" hint-placeholder-count="0">
+<button onClick="{{ f.open }}" style="width:100%;text-align:left;display:flex;align-items:center;gap:12px;background:#0C0C0E;border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:13px 14px;color:#fff;cursor:pointer">
+<span style="width:7px;height:7px;border-radius:4px;flex:none;background:{{ f.dot }}"></span>
+<span style="flex:1;min-width:0">
+<span style="display:block;font:600 14px/1.2 Archivo,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ f.nome }}</span>
+<span style="display:block;font:500 11.5px/1.3 Archivo,sans-serif;color:#8A8A90;margin-top:4px">{{ f.sub }}</span>
+</span>
+<span style="font:600 11.5px/1 Archivo,sans-serif;color:{{ f.horaCor }};flex:none">{{ f.hora }}</span>
+</button>
+</sc-for>
+<sc-if value="{{ noFollow }}" hint-placeholder-val="{{ true }}">
+<div style="background:#09090A;border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:28px 20px;text-align:center">
+<div style="font:600 13.5px/1.3 Archivo,sans-serif">Nenhuma ação pendente.</div>
+<div style="font:500 12px/1.45 Archivo,sans-serif;color:#77777C;margin-top:6px">Assim que existir lead no funil, o próximo passo aparece aqui.</div>
+</div>
+</sc-if>
+</div>
+
+<sc-if value="{{ hasStale }}" hint-placeholder-val="{{ false }}">
+<div style="margin-top:14px;background:#12090A;border:1px solid rgba(255,30,30,.35);border-radius:16px;padding:14px 15px;display:flex;gap:11px;align-items:flex-start">
+<span style="width:6px;height:6px;border-radius:3px;background:#FF1E1E;margin-top:6px;flex:none"></span>
+<div>
+<div style="font:600 13.5px/1.35 Archivo,sans-serif">{{ alertTitle }}</div>
+<div style="font:500 12px/1.45 Archivo,sans-serif;color:#9A9AA0;margin-top:4px">Oportunidades em aberto sem nenhuma atividade registrada.</div>
+<button onClick="{{ goCrm }}" style="margin-top:10px;border:none;background:none;padding:0;color:#FF1E1E;font:700 12px/1 Archivo,sans-serif;cursor:pointer">Ver no pipeline →</button>
+</div>
+</div>
+</sc-if>
+
+</div>
+</sc-if>
+
+<sc-if value="{{ isCrm }}" hint-placeholder-val="{{ false }}">
+<div style="animation:tt18-up .3s ease both">
+<div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px">
+<span style="font:700 22px/1 Archivo,sans-serif;letter-spacing:-.025em">Pipeline</span>
+<span style="font:600 11px/1 Archivo,sans-serif;color:#77777C">{{ pipelineTotal }} em aberto</span>
+</div>
+<div style="display:flex;gap:7px;overflow-x:auto;margin:0 -20px 16px;padding:0 20px 4px">
+<sc-for list="{{ etapas }}" as="e" hint-placeholder-count="6">
+<button onClick="{{ e.select }}" style="flex:none;height:38px;padding:0 14px;border-radius:12px;border:1px solid {{ e.bd }};background:{{ e.bg }};color:{{ e.fg }};font:600 12.5px/1 Archivo,sans-serif;cursor:pointer;display:flex;align-items:center;gap:7px;white-space:nowrap">{{ e.nome }}<span style="font:700 11px/1 Archivo,sans-serif;opacity:.6">{{ e.count }}</span></button>
+</sc-for>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<sc-for list="{{ pipelineCards }}" as="c" hint-placeholder-count="0">
+<button onClick="{{ c.open }}" style="width:100%;text-align:left;background:#0C0C0E;border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:15px;color:#fff;cursor:pointer;display:block">
+<span style="display:flex;align-items:center;gap:9px">
+<span style="width:7px;height:7px;border-radius:4px;flex:none;background:{{ c.dot }}"></span>
+<span style="flex:1;font:600 15px/1.2 Archivo,sans-serif;letter-spacing:-.01em">{{ c.nome }}</span>
+<span style="font:700 15px/1 Archivo,sans-serif;font-variant-numeric:tabular-nums">{{ c.valor }}</span>
+</span>
+<span style="display:block;font:500 12px/1.4 Archivo,sans-serif;color:#8A8A90;margin-top:8px">{{ c.produto }} · {{ c.vendedor }}</span>
+<span style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding-top:11px;border-top:1px solid rgba(255,255,255,.07)">
+<span style="font:500 11.5px/1 Archivo,sans-serif;color:#8A8A90">{{ c.proxima }}</span>
+<span style="font:600 11px/1 Archivo,sans-serif;color:{{ c.paradoCor }}">{{ c.parado }}</span>
+</span>
+</button>
+</sc-for>
+<sc-if value="{{ pipelineEmpty }}" hint-placeholder-val="{{ true }}">
+<div style="background:#09090A;border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:36px 20px;text-align:center">
+<div style="font:600 13.5px/1.3 Archivo,sans-serif">Nenhum lead nesta etapa.</div>
+<div style="font:500 12px/1.45 Archivo,sans-serif;color:#77777C;margin-top:6px">Mova uma oportunidade pelo card do lead.</div>
+</div>
+</sc-if>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isLeads }}" hint-placeholder-val="{{ false }}">
+<div style="animation:tt18-up .3s ease both">
+<div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px">
+<span style="font:700 22px/1 Archivo,sans-serif;letter-spacing:-.025em">Leads</span>
+<span style="font:600 11px/1 Archivo,sans-serif;color:#77777C">{{ leadsCount }}</span>
+</div>
+<sc-if value="{{ podeImportar }}" hint-placeholder-val="{{ false }}">
+<button onClick="{{ openImport }}" style="width:100%;text-align:left;display:flex;align-items:center;gap:12px;background:#0C0C0E;border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:14px;color:#fff;cursor:pointer;margin-bottom:12px">
+<span style="width:38px;height:38px;flex:none;border-radius:12px;background:#12090A;border:1px solid rgba(255,30,30,.3);display:flex;align-items:center;justify-content:center">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF1E1E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="m7.5 10.5 4.5 4.5 4.5-4.5"></path><path d="M4 20h16"></path></svg></span>
+<span style="flex:1;min-width:0">
+<span style="display:block;font:600 14px/1.2 Archivo,sans-serif">Importar planilha</span>
+<span style="display:block;font:500 11.5px/1.35 Archivo,sans-serif;color:#8A8A90;margin-top:4px">Clínica, dono, WhatsApp e Instagram — até 200, cadastrados um a um.</span>
+</span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5E5E64" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="m9 5 7 7-7 7"></path></svg>
+</button>
+</sc-if>
+<input value="{{ query }}" onChange="{{ setQuery }}" placeholder="Buscar nome, empresa ou produto" style="width:100%;box-sizing:border-box;height:46px;border-radius:14px;border:1px solid rgba(255,255,255,.11);background:#0C0C0E;color:#fff;font:500 13.5px/1 Archivo,sans-serif;padding:0 15px;outline:none;margin-bottom:12px">
+<div style="display:flex;gap:7px;overflow-x:auto;margin:0 -20px 16px;padding:0 20px 4px">
+<sc-for list="{{ tempFilters }}" as="t" hint-placeholder-count="4">
+<button onClick="{{ t.select }}" style="flex:none;height:36px;padding:0 14px;border-radius:11px;border:1px solid {{ t.bd }};background:{{ t.bg }};color:{{ t.fg }};font:600 12px/1 Archivo,sans-serif;cursor:pointer;white-space:nowrap">{{ t.nome }}</button>
+</sc-for>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{ leadRows }}" as="l" hint-placeholder-count="0">
+<button onClick="{{ l.open }}" style="width:100%;text-align:left;display:flex;align-items:center;gap:12px;background:#0C0C0E;border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:13px 14px;color:#fff;cursor:pointer">
+<span style="width:38px;height:38px;flex:none;border-radius:12px;background:#171719;display:flex;align-items:center;justify-content:center;font:700 13px/1 Archivo,sans-serif;color:#C9C9CE">{{ l.iniciais }}</span>
+<span style="flex:1;min-width:0">
+<span style="display:block;font:600 14px/1.2 Archivo,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ l.nome }}</span>
+<span style="display:block;font:500 11.5px/1.3 Archivo,sans-serif;color:#8A8A90;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ l.sub }}</span>
+</span>
+<span style="flex:none;text-align:right">
+<span style="display:block;font:700 13.5px/1 Archivo,sans-serif;font-variant-numeric:tabular-nums">{{ l.valor }}</span>
+<span style="display:block;font:600 10px/1 Archivo,sans-serif;letter-spacing:.1em;text-transform:uppercase;margin-top:6px;color:{{ l.dot }}">{{ l.temperatura }}</span>
+</span>
+</button>
+</sc-for>
+<sc-if value="{{ leadsEmpty }}" hint-placeholder-val="{{ true }}">
+<div style="background:#09090A;border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:36px 20px;text-align:center">
+<div style="font:600 13.5px/1.3 Archivo,sans-serif">{{ leadsEmptyTitle }}</div>
+<div style="font:500 12px/1.45 Archivo,sans-serif;color:#77777C;margin-top:6px">{{ leadsEmptySub }}</div>
+</div>
+</sc-if>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isMeta }}" hint-placeholder-val="{{ false }}">
+<div style="animation:tt18-up .3s ease both">
+<div style="font:700 22px/1 Archivo,sans-serif;letter-spacing:-.025em;margin-bottom:14px">Metas e ranking</div>
+<div style="background:#0C0C0E;border:1px solid rgba(255,255,255,.09);border-radius:20px;padding:18px">
+<div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px">
+<span style="font:600 10px/1 Archivo,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#77777C">Faturamento do mês</span>
+<sc-if value="{{ podeMeta }}" hint-placeholder-val="{{ false }}">
+<button onClick="{{ openGoal }}" style="border:none;background:none;padding:0;color:#FF1E1E;font:700 11px/1 Archivo,sans-serif;cursor:pointer">Editar meta</button>
+</sc-if>
+</div>
+<div style="display:flex;align-items:baseline;gap:8px;margin-top:12px">
+<span style="font:800 32px/1 Archivo,sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums">{{ metaAtual }}</span>
+<span style="font:500 13px/1 Archivo,sans-serif;color:#77777C">de {{ metaAlvo }}</span>
+</div>
+<div style="margin-top:14px;height:6px;border-radius:3px;background:rgba(255,255,255,.09);overflow:hidden">
+<div style="height:100%;border-radius:3px;background:#FF1E1E;transition:width .4s ease;width:{{ metaPct }}"></div>
+</div>
+</div>
+<div style="font:600 10px/1 Archivo,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#77777C;margin:24px 0 12px">Ranking do mês</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{ ranking }}" as="r" hint-placeholder-count="0">
+<div style="display:flex;align-items:center;gap:12px;background:#0C0C0E;border:1px solid {{ r.bd }};border-radius:14px;padding:13px 14px">
+<span style="width:24px;font:700 14px/1 Archivo,sans-serif;color:{{ r.posCor }};font-variant-numeric:tabular-nums">{{ r.pos }}</span>
+<span style="flex:1;min-width:0">
+<span style="display:block;font:600 14px/1.2 Archivo,sans-serif">{{ r.nome }}</span>
+<span style="display:block;font:500 11.5px/1.3 Archivo,sans-serif;color:#8A8A90;margin-top:4px">{{ r.vendas }}</span>
+</span>
+<span style="font:700 14px/1 Archivo,sans-serif;font-variant-numeric:tabular-nums">{{ r.valor }}</span>
+</div>
+</sc-for>
+<sc-if value="{{ rankingEmpty }}" hint-placeholder-val="{{ true }}">
+<div style="background:#09090A;border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:36px 20px;text-align:center">
+<div style="font:600 13.5px/1.3 Archivo,sans-serif">Nenhuma venda registrada ainda.</div>
+<div style="font:500 12px/1.45 Archivo,sans-serif;color:#77777C;margin-top:6px">O ranking se monta sozinho a cada venda aprovada.</div>
+</div>
+</sc-if>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px">
+<div style="background:#0C0C0E;border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:14px">
+<div style="font:600 10px/1 Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#77777C">Comissões do mês</div>
+<div style="font:700 22px/1 Archivo,sans-serif;margin-top:9px;font-variant-numeric:tabular-nums">{{ comissaoTotal }}</div>
+</div>
+<div style="background:#0C0C0E;border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:14px">
+<div style="font:600 10px/1 Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#77777C">Ticket médio</div>
+<div style="font:700 22px/1 Archivo,sans-serif;margin-top:9px;font-variant-numeric:tabular-nums">{{ ticketMedio }}</div>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isProdutos }}" hint-placeholder-val="{{ false }}">
+<div style="animation:tt18-up .3s ease both">
+<div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px">
+<span style="font:700 22px/1 Archivo,sans-serif;letter-spacing:-.025em">Produtos</span>
+<span style="font:600 11px/1 Archivo,sans-serif;color:#77777C">{{ produtosCount }}</span>
+</div>
+<sc-if value="{{ isGestor }}" hint-placeholder-val="{{ true }}">
+<button onClick="{{ openProduto }}" style="width:100%;height:52px;border-radius:16px;border:none;background:#FF1E1E;color:#fff;font:700 14.5px/1 Archivo,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;margin-bottom:14px">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>Adicionar produto</button>
+</sc-if>
+<div style="display:flex;flex-direction:column;gap:9px">
+<sc-for list="{{ produtos }}" as="p" hint-placeholder-count="0">
+<div style="display:flex;align-items:center;gap:12px;background:#0C0C0E;border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:15px">
+<span style="flex:1;min-width:0">
+<span style="display:block;font:600 15px/1.2 Archivo,sans-serif;letter-spacing:-.01em">{{ p.nome }}</span>
+<span style="display:block;font:500 11.5px/1.35 Archivo,sans-serif;color:#8A8A90;margin-top:5px">{{ p.tipo }} · {{ p.comissao }}</span>
+</span>
+<span style="flex:none;font:700 15px/1 Archivo,sans-serif;font-variant-numeric:tabular-nums">{{ p.preco }}</span>
+<sc-if value="{{ isGestor }}" hint-placeholder-val="{{ true }}">
+<button onClick="{{ p.remove }}" title="Remover produto" style="flex:none;width:36px;height:36px;border-radius:12px;border:1px solid rgba(255,30,30,.3);background:#12090A;color:#FF5252;display:flex;align-items:center;justify-content:center;cursor:pointer">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"></path><path d="M9 7V5h6v2"></path><path d="M6 7l1 13h10l1-13"></path></svg></button>
+</sc-if>
+</div>
+</sc-for>
+<sc-if value="{{ noProdutos }}" hint-placeholder-val="{{ true }}">
+<div style="background:#09090A;border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:36px 20px;text-align:center">
+<div style="font:600 13.5px/1.3 Archivo,sans-serif">Nenhum produto no catálogo.</div>
+<div style="font:500 12px/1.45 Archivo,sans-serif;color:#77777C;margin-top:6px">Cadastre o que o time vende, com preço e comissão.</div>
+</div>
+</sc-if>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isTreino }}" hint-placeholder-val="{{ false }}">
+<div style="animation:tt18-up .3s ease both">
+<div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px">
+<span style="font:700 22px/1 Archivo,sans-serif;letter-spacing:-.025em">Treinamento</span>
+<span style="font:600 11px/1 Archivo,sans-serif;color:#77777C">{{ treinoCount }}</span>
+</div>
+<sc-if value="{{ isGestor }}" hint-placeholder-val="{{ true }}">
+<button onClick="{{ openTreino }}" style="width:100%;height:52px;border-radius:16px;border:none;background:#FF1E1E;color:#fff;font:700 14.5px/1 Archivo,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;margin-bottom:14px">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>Publicar material</button>
+</sc-if>
+<div style="display:flex;flex-direction:column;gap:9px">
+<sc-for list="{{ treinos }}" as="t" hint-placeholder-count="0">
+<div style="background:#0C0C0E;border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:15px">
+<div style="display:flex;align-items:flex-start;gap:12px">
+<span style="flex:1;min-width:0">
+<span style="display:inline-flex;font:700 9.5px/1 Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:5px 8px;border-radius:6px;background:{{ t.tagBg }};color:{{ t.tagFg }}">{{ t.tipo }}</span>
+<span style="display:block;font:600 15px/1.25 Archivo,sans-serif;letter-spacing:-.01em;margin-top:10px">{{ t.titulo }}</span>
+<span style="display:block;font:500 11.5px/1.4 Archivo,sans-serif;color:#8A8A90;margin-top:5px">{{ t.nota }}</span>
+</span>
+<sc-if value="{{ isGestor }}" hint-placeholder-val="{{ true }}">
+<button onClick="{{ t.remove }}" title="Remover material" style="flex:none;width:36px;height:36px;border-radius:12px;border:1px solid rgba(255,30,30,.3);background:#12090A;color:#FF5252;display:flex;align-items:center;justify-content:center;cursor:pointer">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"></path><path d="M9 7V5h6v2"></path><path d="M6 7l1 13h10l1-13"></path></svg></button>
+</sc-if>
+</div>
+<a href="{{ t.link }}" target="_blank" rel="noreferrer" style="display:flex;align-items:center;justify-content:center;gap:8px;height:44px;border-radius:13px;border:1px solid rgba(255,255,255,.13);color:#fff;font:600 12.5px/1 Archivo,sans-serif;margin-top:13px">
+Abrir material
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"></path><path d="M20 4 10 14"></path><path d="M18 14v6H4V6h6"></path></svg></a>
+</div>
+</sc-for>
+<sc-if value="{{ noTreinos }}" hint-placeholder-val="{{ true }}">
+<div style="background:#09090A;border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:36px 20px;text-align:center">
+<div style="font:600 13.5px/1.3 Archivo,sans-serif">Nenhum material publicado.</div>
+<div style="font:500 12px/1.45 Archivo,sans-serif;color:#77777C;margin-top:6px">Adicione vídeos do YouTube, PDFs e playbooks para o time.</div>
+</div>
+</sc-if>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isPerfil }}" hint-placeholder-val="{{ false }}">
+<div style="animation:tt18-up .3s ease both">
+<div style="display:flex;align-items:center;gap:14px;margin-bottom:24px">
+<div style="width:56px;height:56px;border-radius:18px;background:#171719;display:flex;align-items:center;justify-content:center;font:700 18px/1 Archivo,sans-serif;color:#C9C9CE">{{ userInitials }}</div>
+<div style="min-width:0">
+<div style="display:flex;align-items:center;gap:9px">
+<span style="font:700 18px/1.1 Archivo,sans-serif;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ userName }}</span>
+<button onClick="{{ openName }}" title="Editar nome" style="flex:none;width:28px;height:28px;border-radius:9px;border:1px solid rgba(255,255,255,.12);background:#0C0C0E;color:#B9B9BE;display:flex;align-items:center;justify-content:center;cursor:pointer">
+<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10-10-4-4L4 16z"></path><path d="m14 6 4 4"></path></svg></button>
+</div>
+<div style="font:500 11.5px/1.3 Archivo,sans-serif;color:#8A8A90;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ email }}</div>
+<div style="font:600 10px/1 Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#FF1E1E;margin-top:7px">{{ roleLabel }}</div>
+</div>
+</div>
+
+<sc-if value="{{ isAdmin }}" hint-placeholder-val="{{ true }}">
+<div style="font:600 10px/1 Archivo,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#77777C;margin-bottom:10px">Administração</div>
+<button onClick="{{ openAccess }}" style="width:100%;text-align:left;display:flex;align-items:center;gap:12px;background:#0C0C0E;border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:14px;color:#fff;cursor:pointer;margin-bottom:24px">
+<span style="width:38px;height:38px;flex:none;border-radius:12px;background:#171719;display:flex;align-items:center;justify-content:center">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C9C9CE" stroke-width="1.8" stroke-linecap="round"><path d="M12 3l7 3v6c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9V6z"></path><path d="m9 12 2 2 4-4"></path></svg></span>
+<span style="flex:1;min-width:0">
+<span style="display:block;font:600 14px/1.2 Archivo,sans-serif">Equipe e acessos</span>
+<span style="display:block;font:500 11.5px/1.35 Archivo,sans-serif;color:#8A8A90;margin-top:4px">Cadastrar pessoas e definir o cargo de cada uma.</span>
+</span>
+<span style="flex:none;font:600 11px/1 Archivo,sans-serif;color:#77777C">{{ equipeCount }}</span>
+</button>
+</sc-if>
+
+<sc-if value="{{ isAdmin }}" hint-placeholder-val="{{ true }}">
+<button onClick="{{ openSales }}" style="width:100%;text-align:left;display:flex;align-items:center;gap:12px;background:#0C0C0E;border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:14px;color:#fff;cursor:pointer;margin-bottom:24px">
+<span style="width:38px;height:38px;flex:none;border-radius:12px;background:#171719;display:flex;align-items:center;justify-content:center">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C9C9CE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5"></path><path d="M4 15l5-5 4 4 7-7"></path></svg></span>
+<span style="flex:1;min-width:0">
+<span style="display:block;font:600 14px/1.2 Archivo,sans-serif">Vendas registradas</span>
+<span style="display:block;font:500 11.5px/1.35 Archivo,sans-serif;color:#8A8A90;margin-top:4px">Conferir e remover lançamentos. Só o admin remove.</span>
+</span>
+<span style="flex:none;font:700 13px/1 Archivo,sans-serif;color:#77777C">{{ salesCount }}</span>
+</button>
+<button onClick="{{ openFin }}" style="width:100%;text-align:left;display:flex;align-items:center;gap:12px;background:#0C0C0E;border:1px solid rgba(255,30,30,.22);border-radius:16px;padding:14px;color:#fff;cursor:pointer;margin-bottom:24px">
+<span style="width:38px;height:38px;flex:none;border-radius:12px;background:#12090A;border:1px solid rgba(255,30,30,.3);display:flex;align-items:center;justify-content:center">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF1E1E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"></path><path d="M17 7.5c0-1.9-2.2-3-5-3s-5 1-5 3 2.2 2.8 5 3.3 5 1.4 5 3.2-2.2 3-5 3-5-1.1-5-3"></path></svg></span>
+<span style="flex:1;min-width:0">
+<span style="display:block;font:600 14px/1.2 Archivo,sans-serif">Financeiro</span>
+<span style="display:block;font:500 11.5px/1.35 Archivo,sans-serif;color:#8A8A90;margin-top:4px">Faturamento, despesas, lucro e desempenho por vendedor.</span>
+</span>
+<span style="flex:none;font:600 9px/1 Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#FF5252">Admin</span>
+</button>
+</sc-if>
+<div style="font:600 10px/1 Archivo,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#77777C;margin-bottom:10px">Solicitações</div>
+<button onClick="{{ openSol }}" style="width:100%;text-align:left;display:flex;align-items:center;gap:12px;background:#0C0C0E;border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:14px;color:#fff;cursor:pointer;margin-bottom:24px">
+<span style="width:38px;height:38px;flex:none;border-radius:12px;background:#171719;display:flex;align-items:center;justify-content:center">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C9C9CE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"></path><path d="M8 10h8M8 14h5"></path></svg></span>
+<span style="flex:1;min-width:0">
+<span style="display:block;font:600 14px/1.2 Archivo,sans-serif">Solicitações</span>
+<span style="display:block;font:500 11.5px/1.35 Archivo,sans-serif;color:#8A8A90;margin-top:4px">Sincronizadas entre aparelhos pelo Supabase.</span>
+</span>
+<sc-if value="{{ temSolPendente }}" hint-placeholder-val="{{ false }}">
+<span style="flex:none;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:#FF1E1E;color:#fff;font:700 11px/22px Archivo,sans-serif;text-align:center">{{ solPendentes }}</span>
+</sc-if>
+</button>
+<div style="font:600 10px/1 Archivo,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#77777C;margin-bottom:10px">Notificações no aparelho</div>
+<div style="background:#0C0C0E;border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:15px;margin-bottom:24px">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:14px">
+<span style="min-width:0">
+<span style="display:block;font:600 13.5px/1.3 Archivo,sans-serif">{{ pushLabel }}</span>
+<span style="display:block;font:500 11px/1.4 Archivo,sans-serif;color:#6E6E74;margin-top:5px;text-wrap:pretty">{{ pushSub }}</span>
+</span>
+<span style="flex:none;width:44px;height:26px;border-radius:13px;padding:3px;box-sizing:border-box;display:flex;background:{{ pushTrackBg }};transition:background .18s">
+<span style="width:20px;height:20px;border-radius:10px;background:#fff"></span>
+</span>
+</div>
+<button onClick="{{ togglePush }}" style="width:100%;height:44px;margin-top:13px;border-radius:13px;border:1px solid rgba(255,255,255,.13);background:#141417;color:#fff;font:600 12.5px/1 Archivo,sans-serif;cursor:pointer">{{ pushBotao }}</button>
+</div>
+
+<div style="font:600 10px/1 Archivo,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#77777C;margin-bottom:10px">Preferências</div>
+<div style="background:#0C0C0E;border:1px solid rgba(255,255,255,.09);border-radius:16px;overflow:hidden">
+<sc-for list="{{ settings }}" as="s" hint-placeholder-count="4">
+<button onClick="{{ s.toggle }}" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:14px;background:none;border:none;border-bottom:1px solid rgba(255,255,255,.07);padding:15px;color:#fff;cursor:pointer;text-align:left">
+<span style="min-width:0">
+<span style="display:block;font:500 13.5px/1.3 Archivo,sans-serif">{{ s.nome }}</span>
+<span style="display:block;font:500 11px/1.35 Archivo,sans-serif;color:#6E6E74;margin-top:4px">{{ s.sub }}</span>
+</span>
+<span style="flex:none;width:44px;height:26px;border-radius:13px;padding:3px;box-sizing:border-box;display:flex;background:{{ s.trackBg }};justify-content:{{ s.justify }};transition:background .18s">
+<span style="width:20px;height:20px;border-radius:10px;background:#fff"></span>
+</span>
+</button>
+</sc-for>
+</div>
+
+<div style="font:600 10px/1 Archivo,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#77777C;margin:24px 0 10px">Segurança</div>
+<div style="display:flex;flex-direction:column;gap:9px">
+<div style="background:#0C0C0E;border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:15px;display:flex;align-items:center;gap:12px">
+<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#3FBF6A" stroke-width="2" stroke-linecap="round" style="flex:none"><path d="M20 6 9 17l-5-5"></path></svg>
+<span style="flex:1;font:500 12.5px/1.4 Archivo,sans-serif">Verificação em duas etapas ativa</span>
+</div>
+<div style="background:#0C0C0E;border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:15px;display:flex;align-items:center;gap:12px">
+<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#3FBF6A" stroke-width="2" stroke-linecap="round" style="flex:none"><path d="M20 6 9 17l-5-5"></path></svg>
+<span style="flex:1;font:500 12.5px/1.4 Archivo,sans-serif">Novos acessos só entram com aprovação do admin</span>
+</div>
+<button onClick="{{ signOut }}" style="height:50px;border-radius:16px;border:1px solid rgba(255,30,30,.3);background:#12090A;color:#FF5252;font:700 13px/1 Archivo,sans-serif;cursor:pointer">Sair da conta</button>
+</div>
+
+<div style="margin-top:28px;text-align:center;font:500 10px/1.4 Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#4E4E54">Todos Temos 18 &nbsp;|&nbsp; Pense como dono &nbsp;|&nbsp; 2026</div>
+</div>
+</sc-if>
+
+</div>
+
+<div style="position:fixed;left:0;right:0;bottom:0;z-index:22;background:rgba(4,4,5,.62);backdrop-filter:blur(30px) saturate(180%);-webkit-backdrop-filter:blur(30px) saturate(180%);border-top:1px solid rgba(255,255,255,.08)">
+<div style="max-width:520px;margin:0 auto;display:flex;align-items:stretch;padding:9px 8px calc(14px + env(safe-area-inset-bottom))">
+<button onClick="{{ goHome }}" style="flex:1;background:none;border:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 2px;min-width:0;color:{{ navHome }}">
+<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg>
+<span style="font:600 9px/1 Archivo,sans-serif;letter-spacing:.06em;text-transform:uppercase">Home</span></button>
+<button onClick="{{ goCrm }}" style="flex:1;background:none;border:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 2px;min-width:0;color:{{ navCrm }}">
+<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="6" height="16" rx="1.5"></rect><rect x="11" y="4" width="6" height="10" rx="1.5"></rect><path d="M20 4v16"></path></svg>
+<span style="font:600 9px/1 Archivo,sans-serif;letter-spacing:.04em;text-transform:uppercase">CRM</span></button>
+<button onClick="{{ goLeads }}" style="flex:1;background:none;border:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 2px;min-width:0;color:{{ navLeads }}">
+<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.4"></circle><path d="M3 20c0-3.4 2.7-5.6 6-5.6s6 2.2 6 5.6"></path><path d="M16.5 5.6a3.2 3.2 0 0 1 0 5.6M18 20c0-2.6-.9-4.3-2.2-5.3"></path></svg>
+<span style="font:600 9px/1 Archivo,sans-serif;letter-spacing:.04em;text-transform:uppercase">Leads</span></button>
+<button onClick="{{ goMeta }}" style="flex:1;background:none;border:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 2px;min-width:0;color:{{ navMeta }}">
+<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"></circle><circle cx="12" cy="12" r="4.2"></circle><circle cx="12" cy="12" r="1"></circle></svg>
+<span style="font:600 9px/1 Archivo,sans-serif;letter-spacing:.04em;text-transform:uppercase">Meta</span></button>
+<button onClick="{{ goProdutos }}" style="flex:1;background:none;border:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 2px;min-width:0;color:{{ navProdutos }}">
+<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5 12 4l8 4.5v7L12 20l-8-4.5z"></path><path d="M4 8.5 12 13l8-4.5M12 13v7"></path></svg>
+<span style="font:600 9px/1 Archivo,sans-serif;letter-spacing:.04em;text-transform:uppercase">Produtos</span></button>
+<button onClick="{{ goTreino }}" style="flex:1;background:none;border:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 2px;min-width:0;color:{{ navTreino }}">
+<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2"></rect><path d="m10.5 8.8 4 2.2-4 2.2z"></path><path d="M8 21h8"></path></svg>
+<span style="font:600 9px/1 Archivo,sans-serif;letter-spacing:.04em;text-transform:uppercase">Treino</span></button>
+<button onClick="{{ goPerfil }}" style="flex:1;background:none;border:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 2px;min-width:0;color:{{ navPerfil }}">
+<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.6"></circle><path d="M4.5 20c0-3.7 3.4-6 7.5-6s7.5 2.3 7.5 6"></path></svg>
+<span style="font:600 9px/1 Archivo,sans-serif;letter-spacing:.04em;text-transform:uppercase">Perfil</span></button>
+</div>
+</div>
+
+</div>
+
+<sc-if value="{{ leadOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position:fixed;inset:0;z-index:30;background:#000;overflow-y:auto;animation:tt18-fade .2s ease both">
+<div style="max-width:520px;margin:0 auto;padding:0 20px 44px">
+<div style="position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:22px 0 12px;background:rgba(0,0,0,.82);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)">
+<button onClick="{{ closeLead }}" style="width:38px;height:38px;flex:none;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:#0C0C0E;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer">
+<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 19l-7-7 7-7"></path></svg></button>
+<span style="font:600 10px/1 Archivo,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#77777C">Lead</span>
+</div>
+<div style="display:flex;align-items:center;gap:9px;margin-top:8px">
+<span style="width:8px;height:8px;border-radius:4px;background:{{ leadDot }}"></span>
+<span style="font:600 10px/1 Archivo,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:{{ leadDot }}">{{ leadTemp }}</span>
+</div>
+<div style="font:800 27px/1.1 Archivo,sans-serif;letter-spacing:-.03em;margin-top:10px">{{ leadNome }}</div>
+<div style="font:500 13px/1.4 Archivo,sans-serif;color:#8A8A90;margin-top:6px">{{ leadSub }}</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px">
+<div style="background:#0C0C0E;border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:13px">
+<div style="font:600 9.5px/1 Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#77777C">Valor</div>
+<div style="font:700 19px/1 Archivo,sans-serif;margin-top:8px;font-variant-numeric:tabular-nums">{{ leadValor }}</div>
+</div>
+<div style="background:#0C0C0E;border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:13px">
+<div style="font:600 9.5px/1 Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#77777C">Etapa</div>
+<div style="font:700 15px/1.2 Archivo,sans-serif;margin-top:8px">{{ leadEtapa }}</div>
+</div>
+</div>
+<div style="background:#0C0C0E;border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:13px;margin-top:10px">
+<div style="font:600 9.5px/1 Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#77777C">Próxima ação</div>
+<div style="font:600 14px/1.35 Archivo,sans-serif;margin-top:8px">{{ leadProxima }}</div>
+<div style="font:500 12px/1.3 Archivo,sans-serif;color:#8A8A90;margin-top:6px">Responsável: {{ leadVendedor }}</div>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px">
+<button onClick="{{ actWhats }}" style="height:48px;border-radius:14px;border:none;background:#FF1E1E;color:#fff;font:700 13.5px/1 Archivo,sans-serif;cursor:pointer">WhatsApp</button>
+<button onClick="{{ actCall }}" style="height:48px;border-radius:14px;border:1px solid rgba(255,255,255,.13);background:#0C0C0E;color:#fff;font:600 13.5px/1 Archivo,sans-serif;cursor:pointer">Ligar</button>
+<button onClick="{{ openActivity }}" style="height:46px;border-radius:14px;border:1px solid rgba(255,255,255,.13);background:#0C0C0E;color:#fff;font:600 12.5px/1 Archivo,sans-serif;cursor:pointer">Registrar atividade</button>
+<button onClick="{{ openFollow }}" style="height:46px;border-radius:14px;border:1px solid rgba(255,255,255,.13);background:#0C0C0E;color:#fff;font:600 12.5px/1 Archivo,sans-serif;cursor:pointer">Criar follow-up</button>
+<button onClick="{{ openStage }}" style="height:46px;border-radius:14px;border:1px solid rgba(255,255,255,.13);background:#0C0C0E;color:#fff;font:600 12.5px/1 Archivo,sans-serif;cursor:pointer">Alterar etapa</button>
+<button onClick="{{ openSale }}" style="height:46px;border-radius:14px;border:1px solid rgba(255,30,30,.4);background:#12090A;color:#FF5252;font:700 12.5px/1 Archivo,sans-serif;cursor:pointer">Registrar venda</button>
+<button onClick="{{ openEditLead }}" style="height:46px;border-radius:14px;border:1px solid rgba(255,255,255,.13);background:#0C0C0E;color:#fff;font:600 12.5px/1 Archivo,sans-serif;cursor:pointer">Editar lead</button>
+<sc-if value="{{ podeApagarLead }}" hint-placeholder-val="{{ false }}">
+<button onClick="{{ openApagarLead }}" style="width:100%;height:46px;border-radius:14px;border:1px solid rgba(255,255,255,.09);background:none;color:#8A8A90;font:600 12.5px/1 Archivo,sans-serif;cursor:pointer">Excluir lead</button>
+</sc-if>
+</div>
+<div style="font:600 10px/1 Archivo,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#77777C;margin:26px 0 10px">Informações</div>
+<div style="background:#0C0C0E;border:1px solid rgba(255,255,255,.09);border-radius:16px;overflow:hidden">
+<sc-for list="{{ leadInfo }}" as="i" hint-placeholder-count="5">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 15px;border-bottom:1px solid rgba(255,255,255,.07)">
+<span style="font:500 12.5px/1 Archivo,sans-serif;color:#8A8A90">{{ i.k }}</span>
+<span style="font:600 13px/1 Archivo,sans-serif;text-align:right">{{ i.v }}</span>
+</div>
+</sc-for>
+</div>
+<div style="font:600 10px/1 Archivo,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#77777C;margin:26px 0 10px">Histórico</div>
+<div>
+<sc-for list="{{ leadHist }}" as="h" hint-placeholder-count="2">
+<div style="display:flex;gap:13px;align-items:flex-start">
+<div style="display:flex;flex-direction:column;align-items:center;flex:none;padding-top:4px">
+<span style="width:8px;height:8px;border-radius:4px;background:{{ h.cor }}"></span>
+<span style="width:1px;flex:1;min-height:26px;background:rgba(255,255,255,.12)"></span>
+</div>
+<div style="padding-bottom:16px">
+<div style="font:600 13.5px/1.3 Archivo,sans-serif">{{ h.titulo }}</div>
+<div style="font:500 11.5px/1.4 Archivo,sans-serif;color:#77777C;margin-top:4px">{{ h.data }}</div>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ notifsOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position:fixed;inset:0;z-index:40;background:#000;overflow-y:auto;animation:tt18-fade .18s ease both">
+<div style="max-width:520px;margin:0 auto;padding:0 20px 44px">
+<div style="position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:22px 0 14px;background:rgba(0,0,0,.82);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)">
+<span style="font:700 18px/1 Archivo,sans-serif;letter-spacing:-.02em">Notificações</span>
+<button onClick="{{ closeNotifs }}" style="width:38px;height:38px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:#0C0C0E;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{ notifs }}" as="n" hint-placeholder-count="0">
+<div style="display:flex;gap:12px;align-items:flex-start;background:{{ n.bg }};border:1px solid {{ n.bd }};border-radius:14px;padding:14px">
+<span style="width:7px;height:7px;border-radius:4px;flex:none;margin-top:6px;background:{{ n.dot }}"></span>
+<div style="flex:1;min-width:0">
+<div style="font:700 12.5px/1.2 Archivo,sans-serif;letter-spacing:.02em">{{ n.titulo }}</div>
+<div style="font:500 12.5px/1.45 Archivo,sans-serif;color:#9A9AA0;margin-top:5px">{{ n.texto }}</div>
+<div style="font:500 11px/1 Archivo,sans-serif;color:#5E5E64;margin-top:8px">{{ n.autor }} · {{ n.quando }}</div>
+</div>
+</div>
+</sc-for>
+<sc-if value="{{ noNotifs }}" hint-placeholder-val="{{ true }}">
+<div style="background:#09090A;border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:36px 20px;text-align:center">
+<div style="font:600 13.5px/1.3 Archivo,sans-serif">Nenhuma notificação.</div>
+<div style="font:500 12px/1.45 Archivo,sans-serif;color:#77777C;margin-top:6px">Você está em dia.</div>
+</div>
+</sc-if>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ importOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position:fixed;inset:0;z-index:48;background:#000;overflow-y:auto;animation:tt18-fade .2s ease both">
+<div style="max-width:520px;margin:0 auto;padding:0 20px 44px">
+<div style="position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:22px 0 14px;background:rgba(0,0,0,.82);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)">
+<span style="font:700 18px/1 Archivo,sans-serif;letter-spacing:-.02em">Importar planilha</span>
+<button onClick="{{ closeImport }}" style="width:38px;height:38px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:#0C0C0E;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
+</div>
+
+<sc-if value="{{ importPick }}" hint-placeholder-val="{{ true }}">
+<label style="display:block;border:1px dashed rgba(255,255,255,.18);border-radius:20px;padding:36px 20px;text-align:center;cursor:pointer">
+<div style="font:600 15px/1.3 Archivo,sans-serif">Selecione sua planilha</div>
+<div style="font:500 12.5px/1.5 Archivo,sans-serif;color:#8A8A90;margin-top:8px">Arquivo .csv com até 200 contatos. A IA identifica as colunas do seu arquivo (clínica, dono, WhatsApp, Instagram, status, produto, valor), sem inventar dado nenhum.</div>
+<span style="display:inline-flex;align-items:center;justify-content:center;margin-top:18px;height:48px;padding:0 22px;border-radius:15px;background:#fff;color:#000;font:700 13.5px/1 Archivo,sans-serif">Escolher arquivo</span>
+<input type="file" accept=".csv,.txt" onChange="{{ onFile }}" style="display:none">
+</label>
+<sc-if value="{{ importError }}" hint-placeholder-val="{{ false }}">
+<div style="font:600 12px/1.4 Archivo,sans-serif;color:#FF5252;margin-top:12px">{{ importError }}</div>
+</sc-if>
+<div style="font:500 11.5px/1.5 Archivo,sans-serif;color:#5E5E64;margin-top:16px">Os contatos entram como prospecção ativa, etapa Novo, um por um — nada é criado em lote sem checagem.</div>
+</sc-if>
+
+<sc-if value="{{ importReview }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;align-items:center;gap:12px;background:#0C0C0E;border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:14px">
+<span style="width:38px;height:38px;flex:none;border-radius:12px;background:#171719;display:flex;align-items:center;justify-content:center;font:700 10px/1 Archivo,sans-serif;color:#B9B9BE">CSV</span>
+<span style="flex:1;min-width:0">
+<span style="display:block;font:600 13.5px/1.2 Archivo,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ importFile }}</span>
+<span style="display:block;font:500 11.5px/1.3 Archivo,sans-serif;color:#8A8A90;margin-top:4px">{{ importRows }} linhas lidas</span>
+</span>
+</div>
+<div style="font:600 10px/1 Archivo,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#77777C;margin:24px 0 10px">Colunas identificadas</div>
+<div style="background:#0C0C0E;border:1px solid rgba(255,255,255,.09);border-radius:16px;overflow:hidden">
+<sc-for list="{{ importMap }}" as="m" hint-placeholder-count="3">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 15px;border-bottom:1px solid rgba(255,255,255,.07)">
+<span style="font:500 12.5px/1 Archivo,sans-serif;color:#8A8A90;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ m.col }}</span>
+<span style="font:600 13px/1 Archivo,sans-serif;flex:none">{{ m.campo }}</span>
+</div>
+</sc-for>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-top:14px">
+<div style="background:#0C0C0E;border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:12px">
+<div style="font:700 19px/1 Archivo,sans-serif;font-variant-numeric:tabular-nums">{{ importValid }}</div>
+<div style="font:500 10.5px/1.2 Archivo,sans-serif;color:#77777C;margin-top:6px">válidos</div></div>
+<div style="background:#0C0C0E;border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:12px">
+<div style="font:700 19px/1 Archivo,sans-serif;font-variant-numeric:tabular-nums">{{ importDup }}</div>
+<div style="font:500 10.5px/1.2 Archivo,sans-serif;color:#77777C;margin-top:6px">duplicados</div></div>
+<div style="background:#0C0C0E;border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:12px">
+<div style="font:700 19px/1 Archivo,sans-serif;font-variant-numeric:tabular-nums;color:#FF1E1E">{{ importBad }}</div>
+<div style="font:500 10.5px/1.2 Archivo,sans-serif;color:#77777C;margin-top:6px">inválidos</div></div>
+</div>
+<button onClick="{{ startImport }}" style="width:100%;height:56px;border-radius:16px;border:none;background:#FF1E1E;color:#fff;font:700 15px/1 Archivo,sans-serif;cursor:pointer;margin-top:22px">Cadastrar {{ importValid }} leads</button>
+<button onClick="{{ resetImport }}" style="width:100%;height:50px;border-radius:16px;border:1px solid rgba(255,255,255,.13);background:none;color:#fff;font:600 13px/1 Archivo,sans-serif;cursor:pointer;margin-top:10px">Trocar arquivo</button>
+</sc-if>
+
+<sc-if value="{{ importRunning }}" hint-placeholder-val="{{ false }}">
+<div style="padding-top:20px">
+<div style="font:600 10px/1 Archivo,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#77777C">Cadastrando um a um</div>
+<div style="display:flex;align-items:baseline;gap:8px;margin-top:14px">
+<span style="font:800 44px/1 Archivo,sans-serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums">{{ importDone }}</span>
+<span style="font:500 15px/1 Archivo,sans-serif;color:#77777C">de {{ importValid }}</span>
+</div>
+<div style="margin-top:16px;height:6px;border-radius:3px;background:rgba(255,255,255,.09);overflow:hidden">
+<div style="height:100%;border-radius:3px;background:#FF1E1E;transition:width .12s linear;width:{{ importPct }}"></div>
+</div>
+<div style="font:500 12.5px/1.4 Archivo,sans-serif;color:#8A8A90;margin-top:14px">{{ importLast }}</div>
+<div style="margin-top:22px;display:flex;flex-direction:column;gap:6px">
+<sc-for list="{{ importLog }}" as="g" hint-placeholder-count="3">
+<div style="display:flex;align-items:center;gap:10px;background:#0C0C0E;border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:11px 13px">
+<span style="width:6px;height:6px;border-radius:3px;flex:none;background:#3FBF6A"></span>
+<span style="flex:1;min-width:0;font:600 12.5px/1 Archivo,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ g.nome }}</span>
+<span style="font:500 11.5px/1 Archivo,sans-serif;color:#77777C;flex:none">{{ g.status }}</span>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ importFinished }}" hint-placeholder-val="{{ false }}">
+<div style="padding-top:34px;text-align:center">
+<div style="font:800 42px/1 Archivo,sans-serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums">{{ importDone }}</div>
+<div style="font:600 13px/1.4 Archivo,sans-serif;color:#8A8A90;margin-top:10px">leads cadastrados como prospecção ativa</div>
+<div style="font:500 12px/1.5 Archivo,sans-serif;color:#5E5E64;margin-top:8px">{{ importSkipped }}</div>
+<button onClick="{{ closeImport }}" style="margin-top:26px;width:100%;height:54px;border-radius:16px;border:none;background:#fff;color:#000;font:700 14.5px/1 Archivo,sans-serif;cursor:pointer">Ver leads</button>
+</div>
+</sc-if>
+
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ accessOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position:fixed;inset:0;z-index:44;background:#000;overflow-y:auto;animation:tt18-fade .2s ease both">
+<div style="max-width:520px;margin:0 auto;padding:0 20px 44px">
+<div style="position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:22px 0 14px;background:rgba(0,0,0,.82);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)">
+<span style="font:700 18px/1 Archivo,sans-serif;letter-spacing:-.02em">Acessos</span>
+<button onClick="{{ closeAccess }}" style="width:38px;height:38px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:#0C0C0E;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
+</div>
+<button onClick="{{ openNovoMembro }}" style="width:100%;height:52px;border-radius:16px;border:none;background:#FF1E1E;color:#fff;font:700 14.5px/1 Archivo,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;margin-bottom:16px">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>Cadastrar pessoa</button>
+<div style="font:600 10px/1 Archivo,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#77777C;margin-bottom:10px">No sistema · {{ equipeCount }}</div>
+<div style="display:flex;flex-direction:column;gap:9px">
+<sc-for list="{{ equipe }}" as="m" hint-placeholder-count="0">
+<div style="background:#0C0C0E;border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:14px">
+<div style="display:flex;align-items:center;gap:12px">
+<span style="width:38px;height:38px;flex:none;border-radius:19px;background:#171719;display:flex;align-items:center;justify-content:center;font:700 13px/1 Archivo,sans-serif;color:#C9C9CE">{{ m.iniciais }}</span>
+<span style="flex:1;min-width:0">
+<span style="display:block;font:600 14px/1.2 Archivo,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ m.nome }}</span>
+<span style="display:block;font:500 11.5px/1.3 Archivo,sans-serif;color:#8A8A90;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ m.email }}</span>
+</span>
+<span style="flex:none;font:600 10px/1 Archivo,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:6px 9px;border-radius:8px;background:{{ m.tagBg }};color:{{ m.tagFg }}">{{ m.cargoLabel }}</span>
+</div>
+<sc-if value="{{ m.podeEditar }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;gap:8px;margin-top:12px">
+<button onClick="{{ m.alternar }}" style="flex:none;width:112px;height:42px;border-radius:13px;border:1px solid rgba(255,255,255,.13);background:none;color:{{ m.statusCor }};font:600 12px/1 Archivo,sans-serif;cursor:pointer">{{ m.statusLabel }}</button>
+<button onClick="{{ m.editar }}" style="flex:1;height:42px;border-radius:13px;border:1px solid rgba(255,255,255,.13);background:none;color:#fff;font:600 12.5px/1 Archivo,sans-serif;cursor:pointer">Alterar cargo</button>
+</div>
+</sc-if>
+</div>
+</sc-for>
+<sc-if value="{{ semEquipe }}" hint-placeholder-val="{{ true }}">
+<div style="background:#09090A;border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:34px 20px;text-align:center">
+<div style="font:600 13.5px/1.3 Archivo,sans-serif">Ninguém cadastrado ainda.</div>
+<div style="font:500 12px/1.45 Archivo,sans-serif;color:#77777C;margin-top:6px">Cadastre o e-mail e o cargo. A pessoa cria a própria senha no primeiro acesso.</div>
+</div>
+</sc-if>
+</div>
+<div style="font:500 11.5px/1.5 Archivo,sans-serif;color:#5E5E64;margin-top:18px">O cargo é gravado no servidor e vale para todos os aparelhos. Ninguém escolhe o próprio nível de acesso.</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ solOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position:fixed;inset:0;z-index:47;background:#000;overflow-y:auto;animation:tt18-fade .2s ease both">
+<div style="max-width:520px;margin:0 auto;padding:0 20px 44px">
+<div style="position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:22px 0 14px;background:rgba(0,0,0,.82);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)">
+<span style="font:700 18px/1 Archivo,sans-serif;letter-spacing:-.02em">Solicitações</span>
+<button onClick="{{ closeSol }}" style="width:38px;height:38px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:#0C0C0E;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
+</div>
+<div style="display:flex;align-items:center;gap:9px;margin-bottom:12px">
+<span style="width:7px;height:7px;border-radius:4px;background:{{ sbStatusCor }}"></span>
+<span style="font:600 10.5px/1 Archivo,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#77777C">{{ sbStatus }}</span>
+</div>
+<sc-if value="{{ sbErro }}" hint-placeholder-val="{{ false }}">
+<div style="background:#12090A;border:1px solid rgba(255,30,30,.3);border-radius:14px;padding:14px;font:600 12px/1.45 Archivo,sans-serif;color:#FF5252;margin-bottom:12px">{{ sbErro }}</div>
+</sc-if>
+<button onClick="{{ openNovaSol }}" disabled="{{ sbPrecisaAuth }}" style="width:100%;height:52px;border-radius:16px;border:none;background:{{ sbCtaBg }};color:{{ sbCtaFg }};font:700 14.5px/1 Archivo,sans-serif;cursor:{{ sbCtaCursor }};display:flex;align-items:center;justify-content:center;gap:9px;margin-bottom:14px">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>Nova solicitação</button>
+<div style="display:flex;flex-direction:column;gap:9px">
+<sc-for list="{{ solicitacoes }}" as="r" hint-placeholder-count="0">
+<div style="background:#0C0C0E;border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:15px">
+<div style="display:flex;align-items:flex-start;gap:12px">
+<span style="flex:1;min-width:0">
+<span style="display:block;font:600 15px/1.2 Archivo,sans-serif;letter-spacing:-.01em">{{ r.cliente }}</span>
+<span style="display:block;font:500 11.5px/1.35 Archivo,sans-serif;color:#8A8A90;margin-top:5px">{{ r.sub }}</span>
+<span style="display:block;font:500 11px/1.35 Archivo,sans-serif;color:#5E5E64;margin-top:5px">{{ r.quando }}</span>
+</span>
+<span style="flex:none;font:700 9.5px/1 Archivo,sans-serif;letter-spacing:.12em;padding:6px 9px;border-radius:8px;background:{{ r.statusBg }};color:{{ r.statusFg }}">{{ r.status }}</span>
+</div>
+<sc-if value="{{ r.podeDecidir }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;gap:8px;margin-top:13px">
+<button onClick="{{ r.recusar }}" style="flex:none;width:96px;height:44px;border-radius:13px;border:1px solid rgba(255,255,255,.13);background:none;color:#fff;font:600 12.5px/1 Archivo,sans-serif;cursor:pointer">Recusar</button>
+<button onClick="{{ r.aprovar }}" style="flex:1;height:44px;border-radius:13px;border:none;background:#FF1E1E;color:#fff;font:700 13px/1 Archivo,sans-serif;cursor:pointer">Aprovar</button>
+</div>
+</sc-if>
+</div>
+</sc-for>
+<sc-if value="{{ semSolicitacoes }}" hint-placeholder-val="{{ true }}">
+<div style="background:#09090A;border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:34px 20px;text-align:center">
+<div style="font:600 13.5px/1.3 Archivo,sans-serif">Nenhuma solicitação.</div>
+<div style="font:500 12px/1.45 Archivo,sans-serif;color:#77777C;margin-top:6px">As solicitações enviadas pelo time aparecem aqui na hora.</div>
+</div>
+</sc-if>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ finOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position:fixed;inset:0;z-index:47;background:#000;overflow-y:auto;animation:tt18-fade .2s ease both">
+<div style="max-width:520px;margin:0 auto;padding:0 20px 44px">
+<div style="position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:22px 0 14px;background:rgba(0,0,0,.82);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)">
+<span style="font:700 18px/1 Archivo,sans-serif;letter-spacing:-.02em">Financeiro</span>
+<button onClick="{{ closeFin }}" style="width:38px;height:38px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:#0C0C0E;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
+</div>
+
+<div style="background:#0C0C0E;border:1px solid rgba(255,30,30,.25);border-radius:20px;padding:18px">
+<div style="font:600 10px/1 Archivo,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#77777C">Lucro</div>
+<div style="font:800 34px/1 Archivo,sans-serif;letter-spacing:-.03em;margin-top:12px;font-variant-numeric:tabular-nums">{{ finLucro }}</div>
+<div style="font:500 12px/1.4 Archivo,sans-serif;color:#8A8A90;margin-top:8px">Faturamento menos comissões e despesas.</div>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
+<div style="background:#0C0C0E;border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:14px">
+<div style="font:600 10px/1 Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#77777C">Faturamento</div>
+<div style="font:700 21px/1 Archivo,sans-serif;margin-top:9px;font-variant-numeric:tabular-nums">{{ finFaturamento }}</div>
+</div>
+<div style="background:#0C0C0E;border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:14px">
+<div style="font:600 10px/1 Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#77777C">Despesas</div>
+<div style="font:700 21px/1 Archivo,sans-serif;margin-top:9px;font-variant-numeric:tabular-nums">{{ finDespesas }}</div>
+</div>
+<div style="background:#0C0C0E;border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:14px">
+<div style="font:600 10px/1 Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#77777C">Comissões</div>
+<div style="font:700 21px/1 Archivo,sans-serif;margin-top:9px;font-variant-numeric:tabular-nums">{{ finComissoes }}</div>
+</div>
+<div style="background:#0C0C0E;border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:14px">
+<div style="font:600 10px/1 Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#77777C">Ticket médio</div>
+<div style="font:700 21px/1 Archivo,sans-serif;margin-top:9px;font-variant-numeric:tabular-nums">{{ finTicket }}</div>
+</div>
+</div>
+
+<div style="font:600 10px/1 Archivo,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#77777C;margin:26px 0 10px">Por vendedor</div>
+<div style="display:flex;flex-direction:column;gap:9px">
+<sc-for list="{{ finVendedores }}" as="v" hint-placeholder-count="0">
+<div style="background:#0C0C0E;border:1px solid {{ v.bd }};border-radius:16px;padding:15px">
+<div style="display:flex;align-items:center;gap:12px">
+<span style="width:22px;font:700 14px/1 Archivo,sans-serif;color:{{ v.posCor }};font-variant-numeric:tabular-nums">{{ v.pos }}</span>
+<span style="flex:1;min-width:0">
+<span style="display:block;font:600 15px/1.2 Archivo,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ v.nome }}</span>
+<span style="display:block;font:500 11.5px/1.35 Archivo,sans-serif;color:#8A8A90;margin-top:4px">{{ v.vendas }} · {{ v.comissao }}</span>
+</span>
+<span style="flex:none;font:700 16px/1 Archivo,sans-serif;font-variant-numeric:tabular-nums">{{ v.valor }}</span>
+</div>
+<div style="margin-top:12px;padding-top:11px;border-top:1px solid rgba(255,255,255,.07)">
+<div style="font:500 11.5px/1.4 Archivo,sans-serif;color:#B9B9BE">{{ v.top }}</div>
+<div style="font:500 11.5px/1.4 Archivo,sans-serif;color:#77777C;margin-top:5px">Vendeu para: {{ v.clientes }}</div>
+</div>
+</div>
+</sc-for>
+<sc-if value="{{ finSemVendas }}" hint-placeholder-val="{{ true }}">
+<div style="background:#09090A;border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:34px 20px;text-align:center">
+<div style="font:600 13.5px/1.3 Archivo,sans-serif">Nenhuma venda registrada.</div>
+<div style="font:500 12px/1.45 Archivo,sans-serif;color:#77777C;margin-top:6px">O desempenho por vendedor aparece aqui a cada venda aprovada.</div>
+</div>
+</sc-if>
+</div>
+
+<div style="display:flex;align-items:baseline;justify-content:space-between;margin:26px 0 10px">
+<span style="font:600 10px/1 Archivo,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#77777C">Despesas</span>
+<button onClick="{{ openDespesa }}" style="border:none;background:none;padding:0;color:#FF1E1E;font:700 12px/1 Archivo,sans-serif;cursor:pointer">Lançar despesa</button>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{ despesas }}" as="d" hint-placeholder-count="0">
+<div style="display:flex;align-items:center;gap:12px;background:#0C0C0E;border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:13px 14px">
+<span style="flex:1;min-width:0">
+<span style="display:block;font:600 13.5px/1.2 Archivo,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ d.nome }}</span>
+<span style="display:block;font:500 11px/1.3 Archivo,sans-serif;color:#77777C;margin-top:4px">{{ d.tipo }} · {{ d.quando }}</span>
+</span>
+<span style="flex:none;font:700 14px/1 Archivo,sans-serif;font-variant-numeric:tabular-nums">{{ d.valor }}</span>
+<button onClick="{{ d.remove }}" title="Remover despesa" style="flex:none;width:36px;height:36px;border-radius:12px;border:1px solid rgba(255,30,30,.3);background:#12090A;color:#FF5252;display:flex;align-items:center;justify-content:center;cursor:pointer">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"></path><path d="M9 7V5h6v2"></path><path d="M6 7l1 13h10l1-13"></path></svg></button>
+</div>
+</sc-for>
+<sc-if value="{{ semDespesas }}" hint-placeholder-val="{{ true }}">
+<div style="background:#09090A;border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:30px 20px;text-align:center">
+<div style="font:600 13.5px/1.3 Archivo,sans-serif">Nenhuma despesa lançada.</div>
+<div style="font:500 12px/1.45 Archivo,sans-serif;color:#77777C;margin-top:6px">Lance mídia, ferramentas e custos do time para ver o lucro real.</div>
+</div>
+</sc-if>
+</div>
+<div style="font:500 11.5px/1.5 Archivo,sans-serif;color:#5E5E64;margin-top:18px">Esta tela é exclusiva do administrador. Gerentes e vendedores não têm acesso.</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ salesOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position:fixed;inset:0;z-index:46;background:#000;overflow-y:auto;animation:tt18-fade .2s ease both">
+<div style="max-width:520px;margin:0 auto;padding:0 20px 44px">
+<div style="position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:22px 0 14px;background:rgba(0,0,0,.82);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)">
+<span style="font:700 18px/1 Archivo,sans-serif;letter-spacing:-.02em">Vendas registradas</span>
+<button onClick="{{ closeSales }}" style="width:38px;height:38px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:#0C0C0E;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
+</div>
+<div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:14px">
+<span style="font:600 10px/1 Archivo,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#77777C">Total no mês</span>
+<span style="font:700 17px/1 Archivo,sans-serif;font-variant-numeric:tabular-nums">{{ salesTotal }}</span>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{ salesList }}" as="v" hint-placeholder-count="0">
+<div style="display:flex;align-items:center;gap:12px;background:#0C0C0E;border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:13px 14px">
+<span style="flex:1;min-width:0">
+<span style="display:block;font:600 14px/1.2 Archivo,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ v.cliente }}</span>
+<span style="display:block;font:500 11.5px/1.3 Archivo,sans-serif;color:#8A8A90;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ v.sub }}</span>
+<span style="display:block;font:500 11px/1.3 Archivo,sans-serif;color:#5E5E64;margin-top:4px">{{ v.quando }}</span>
+</span>
+<span style="flex:none;font:700 14px/1 Archivo,sans-serif;font-variant-numeric:tabular-nums">{{ v.valor }}</span>
+<button onClick="{{ v.remove }}" title="Remover venda" style="flex:none;width:38px;height:38px;border-radius:12px;border:1px solid rgba(255,30,30,.3);background:#12090A;color:#FF5252;display:flex;align-items:center;justify-content:center;cursor:pointer">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"></path><path d="M9 7V5h6v2"></path><path d="M6 7l1 13h10l1-13"></path></svg></button>
+</div>
+</sc-for>
+<sc-if value="{{ noSales }}" hint-placeholder-val="{{ true }}">
+<div style="background:#09090A;border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:36px 20px;text-align:center">
+<div style="font:600 13.5px/1.3 Archivo,sans-serif">Nenhuma venda registrada.</div>
+<div style="font:500 12px/1.45 Archivo,sans-serif;color:#77777C;margin-top:6px">Os lançamentos aparecem aqui assim que a primeira venda for aprovada.</div>
+</div>
+</sc-if>
+</div>
+<div style="font:500 11.5px/1.5 Archivo,sans-serif;color:#5E5E64;margin-top:18px">Remover uma venda desfaz o valor no faturamento, na comissão e no ranking, e gera notificação para o time.</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ sheetOpen }}" hint-placeholder-val="{{ false }}">
+<div onClick="{{ closeSheet }}" style="position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.6);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);animation:tt18-fade .18s ease both"></div>
+<div style="position:fixed;left:0;right:0;bottom:0;z-index:51;display:flex;justify-content:center">
+<div style="width:100%;max-width:520px;background:#0A0A0C;border-top:1px solid rgba(255,255,255,.12);border-radius:26px 26px 0 0;padding:10px 20px calc(30px + env(safe-area-inset-bottom));animation:tt18-sheet .26s cubic-bezier(.22,1,.36,1) both;max-height:86dvh;overflow-y:auto">
+<div style="width:40px;height:4px;border-radius:2px;background:rgba(255,255,255,.2);margin:0 auto 18px"></div>
+<div style="font:700 18px/1.15 Archivo,sans-serif;letter-spacing:-.02em">{{ sheetTitle }}</div>
+<div style="font:500 12.5px/1.45 Archivo,sans-serif;color:#8A8A90;margin-top:6px">{{ sheetSub }}</div>
+<div style="display:flex;flex-direction:column;gap:12px;margin-top:20px">
+<sc-for list="{{ sheetFields }}" as="f" hint-placeholder-count="2">
+<label style="display:block">
+<span style="display:block;font:600 9.5px/1 Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#77777C;margin-bottom:8px">{{ f.label }}</span>
+<input value="{{ f.value }}" onChange="{{ f.onChange }}" inputmode="{{ f.mode }}" placeholder="{{ f.ph }}" style="width:100%;box-sizing:border-box;height:50px;border-radius:14px;border:1px solid rgba(255,255,255,.11);background:#131316;color:#fff;font:500 14.5px/1 Archivo,sans-serif;padding:0 15px;outline:none">
+</label>
+</sc-for>
+<sc-if value="{{ sheetHasChips2 }}" hint-placeholder-val="{{ false }}">
+<div>
+<span style="display:block;font:600 9.5px/1 Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#77777C;margin-bottom:9px">{{ chips2Label }}</span>
+<div style="display:flex;flex-wrap:wrap;gap:7px">
+<sc-for list="{{ sheetChips2 }}" as="c" hint-placeholder-count="2">
+<button onClick="{{ c.select }}" style="height:40px;padding:0 15px;border-radius:12px;border:1px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font:600 12.5px/1 Archivo,sans-serif;cursor:pointer">{{ c.nome }}</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ sheetHasProdutos }}" hint-placeholder-val="{{ false }}">
+<div>
+<span style="display:block;font:600 9.5px/1 Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#77777C;margin-bottom:9px">Produto</span>
+<div style="display:flex;flex-wrap:wrap;gap:7px">
+<sc-for list="{{ sheetProdutos }}" as="p" hint-placeholder-count="3">
+<button onClick="{{ p.select }}" style="height:40px;padding:0 14px;border-radius:12px;border:1px solid {{ p.bd }};background:{{ p.bg }};color:{{ p.fg }};font:600 12.5px/1 Archivo,sans-serif;cursor:pointer;display:flex;align-items:center;gap:7px">{{ p.nome }}<span style="font:600 10.5px/1 Archivo,sans-serif;opacity:.65">{{ p.taxa }}</span></button>
+</sc-for>
+</div>
+<div style="font:500 11.5px/1.4 Archivo,sans-serif;color:#77777C;margin-top:9px">{{ comissaoPreview }}</div>
+</div>
+</sc-if>
+<sc-if value="{{ sheetHasChips }}" hint-placeholder-val="{{ false }}">
+<div>
+<span style="display:block;font:600 9.5px/1 Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#77777C;margin-bottom:9px">{{ chipsLabel }}</span>
+<div style="display:flex;flex-wrap:wrap;gap:7px">
+<sc-for list="{{ sheetChips }}" as="c" hint-placeholder-count="4">
+<button onClick="{{ c.select }}" style="height:40px;padding:0 15px;border-radius:12px;border:1px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font:600 12.5px/1 Archivo,sans-serif;cursor:pointer">{{ c.nome }}</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ sheetError }}" hint-placeholder-val="{{ false }}">
+<div style="font:600 12px/1.4 Archivo,sans-serif;color:#FF5252">{{ sheetError }}</div>
+</sc-if>
+</div>
+<div style="display:flex;gap:9px;margin-top:22px">
+<button onClick="{{ closeSheet }}" style="flex:none;width:96px;height:54px;border-radius:16px;border:1px solid rgba(255,255,255,.13);background:none;color:#fff;font:600 13.5px/1 Archivo,sans-serif;cursor:pointer">Cancelar</button>
+<button onClick="{{ confirmSheet }}" style="flex:1;height:54px;border-radius:16px;border:none;background:#FF1E1E;color:#fff;font:700 15px/1 Archivo,sans-serif;cursor:pointer">{{ sheetCta }}</button>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ celebrate }}" hint-placeholder-val="{{ false }}">
+<div onClick="{{ closeCelebrate }}" style="position:fixed;inset:0;z-index:70;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 34px;text-align:center;animation:tt18-fade .2s ease both;cursor:pointer">
+<div style="font:700 11px/1 Archivo,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#FF1E1E;animation:tt18-up .4s ease both">Venda aprovada</div>
+<div style="font:800 52px/1 Archivo,sans-serif;letter-spacing:-.045em;margin-top:18px;font-variant-numeric:tabular-nums;animation:tt18-pop .5s cubic-bezier(.22,1,.36,1) both">{{ saleValue }}</div>
+<div style="width:64px;height:2px;background:#FF1E1E;margin:24px 0;animation:tt18-fade .6s ease both"></div>
+<div style="display:flex;gap:34px;animation:tt18-up .5s .1s ease both">
+<div>
+<div style="font:600 9.5px/1 Archivo,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#77777C">Comissão</div>
+<div style="font:700 20px/1 Archivo,sans-serif;margin-top:9px;font-variant-numeric:tabular-nums">{{ saleCommission }}</div>
+</div>
+<div>
+<div style="font:600 9.5px/1 Archivo,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#77777C">Meta</div>
+<div style="font:700 20px/1 Archivo,sans-serif;margin-top:9px;font-variant-numeric:tabular-nums">{{ metaPct }}</div>
+</div>
+</div>
+<div style="position:absolute;bottom:56px;font:500 11.5px/1 Archivo,sans-serif;color:#5E5E64">Toque para continuar</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+<div style="position:fixed;left:0;right:0;bottom:104px;z-index:60;display:flex;justify-content:center;padding:0 20px;pointer-events:none">
+<div style="width:100%;max-width:480px;background:#fff;color:#000;border-radius:14px;padding:14px 16px;font:600 13.5px/1.3 Archivo,sans-serif;animation:tt18-up .24s cubic-bezier(.22,1,.36,1) both;box-shadow:0 12px 30px rgba(0,0,0,.5)">{{ toast }}</div>
+</div>
+</sc-if>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;splash&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Comportamento&quot;}}">
+const RED = '#FF1E1E', AMBER = '#E0A430', GREY = '#77777C';
+const ETAPAS = ['Novo','Contatado','Interessado','Proposta','Negociação','Ganho','Perdido'];
+// Centavos importam: 997,90 continua 997,90 na tela e na conta.
+const fmt = n => {
+  const v = Number(n || 0);
+  const casas = Number.isInteger(v) ? 0 : 2;
+  return 'R$ ' + v.toLocaleString('pt-BR', {minimumFractionDigits: casas, maximumFractionDigits: 2});
+};
+const tempColor = t => t === 'Quente' ? RED : (t === 'Morno' ? AMBER : GREY);
+const initials = n => String(n || '?').trim().split(/\s+/).slice(0, 2).map(p => p[0]).join('').toUpperCase();
+const onlyDigits = s => String(s || '').replace(/\D/g, '');
+// Aceita 997,90 / 997.90 / 1.997,90 e devolve o número certo.
+const num = s => {
+  let t = String(s == null ? '' : s).trim().replace(/[^\d.,-]/g, '');
+  if (!t) return 0;
+  const v = t.lastIndexOf(','), p = t.lastIndexOf('.');
+  if (v > -1 && p > -1) t = v > p ? t.replace(/\./g, '').replace(',', '.') : t.replace(/,/g, '');
+  else if (v > -1) t = t.replace(/\./g, '').replace(',', '.');
+  else if (p > -1 && /\.\d{3}(\D|$)/.test(t)) t = t.replace(/\./g, '');
+  const n = parseFloat(t);
+  return isNaN(n) ? 0 : Math.round(n * 100) / 100;
+};
+const stamp = () => new Date().toLocaleDateString('pt-BR') + ' · ' + new Date().toLocaleTimeString('pt-BR', {hour: '2-digit', minute: '2-digit'});
+
+const FIELD_HINTS = [
+  {campo: 'Empresa', re: /cl[ií]nica|empresa|neg[oó]cio|raz[aã]o|estabelec|loja|com[eé]rcio|nome da/i},
+  {campo: 'WhatsApp', re: /whats|zap|telefone|fone|celular|^tel|n[uú]mero/i},
+  {campo: 'Instagram', re: /insta|@|perfil|arroba/i},
+  {campo: 'Nome', re: /dono|respons|propriet|contato|nome/i},
+  {campo: 'Cidade', re: /cidade|munic|local/i},
+  {campo: 'Segmento', re: /segmento|ramo|nicho|categoria|especialidade/i},
+  {campo: 'Status', re: /status|etapa|situa/i},
+  {campo: 'Produto', re: /produto|serviço|servico|plano|oferta/i},
+  {campo: 'Valor', re: /valor|pre[cç]o|ticket|comprou|quanto/i},
+  {campo: 'Observação', re: /obs|observa|nota|coment|acompanha/i}
+];
+const LIMITE_IMPORT = 200;
+
+const SHARED = ['leads','sales','goal','produtos','treinos','despesas'];
+const CARGOS = {admin: 'Administrador', gerente: 'Gerente', vendedor: 'Vendedor'};
+const DONO = 'stanleykaue01@gmail.com';
+
+class Component extends DCLogic {
+  state = {
+    phase: 'splash', tab: 'home', leadId: null, sheet: null, sheetError: null, notifsOpen: false,
+    email: '', codigo: '', aguardaCodigo: false, loginError: null,
+    role: 'admin', etapa: 'Novo', tempFilter: 'Todos', query: '',
+    celebrate: false, toast: null, soundOn: true, notifOn: true, novidadesOn: true, treinoOn: true, push: null,
+    accessOpen: false, importOpen: false, importStage: 'pick', importError: null,
+    importFile: '', importRows: 0, importMap: [], importQueue: [], importDup: 0, importBad: 0,
+    importDone: 0, importLast: '', importLog: [],
+    goal: 0, form: {}, chip: null, displayName: '', salesOpen: false, seen: 0, finOpen: false,
+    produtos: [], treinos: [], despesas: [], produtoId: null,
+    solicitacoes: [], sbErro: null, sbOnline: false, solOpen: false, vendedorId: null,
+    senha: '', novaConta: false, entrando: false,
+    leads: [], sales: [], notifs: [], lidas: {}, equipe: [], perfil: null, bootErro: null, online: true,
+    membroAlvo: null, vw: 0, vh: 0
+  };
+
+  componentDidMount() {
+    this._id = Math.random().toString(36).slice(2);
+    // iOS/Android só liberam áudio depois de um toque real na tela.
+    this._destravar = () => this.destravarAudio();
+    ['pointerdown','touchend','keydown'].forEach(ev =>
+      window.addEventListener(ev, this._destravar, {once: true, passive: true}));
+    // Voltar para o app e recuperar a rede recarregam tudo do servidor,
+    // para que dois aparelhos nunca mostrem números diferentes.
+    this._resync = () => {
+      if (document.visibilityState !== 'visible') return;
+      if (!this.state.vendedorId) return;
+      this.recarregarTudo();
+    };
+    document.addEventListener('visibilitychange', this._resync);
+    window.addEventListener('focus', this._resync);
+    const patch = this.readShared() || {};
+    this.setState(patch, () => { this._hydrated = true; });
+    this.bootSessao();
+
+    this._onOnline  = () => { this.setState({online: true});  this.recarregarTudo(); };
+    this._onOffline = () => this.setState({online: false});
+    this._medir = () => {
+      const w = window.innerWidth || 390, h = window.innerHeight || 800;
+      if (w !== this.state.vw || h !== this.state.vh) this.setState({vw: w, vh: h});
+    };
+    this._medir();
+    window.addEventListener('resize', this._medir);
+    window.addEventListener('orientationchange', this._medir);
+    window.addEventListener('online', this._onOnline);
+    window.addEventListener('offline', this._onOffline);
+
+    if (this.props.splash === false) { this._splashPronto = true; this.abrirFase(); return; }
+    this.playRiser();
+    this._t = setTimeout(() => { this._splashPronto = true; this.abrirFase(); }, 4500);
+  }
+
+  // Só sai da abertura quando o splash terminou E a sessão foi resolvida,
+  // para nunca piscar a tela de login de quem já está logado.
+  abrirFase() {
+    if (!this._splashPronto || !this._sessaoPronta) return;
+    if (this.state.phase !== 'splash') return;
+    this.setState({phase: this.state.email ? 'app' : 'login'});
+  }
+
+  // Restaura a sessão do servidor: ela persiste no aparelho e sobrevive a
+  // fechar o navegador ou reiniciar o computador.
+  async bootSessao() {
+    try {
+      const mod = await import('./supabase-solicitacoes.js');
+      this._sb = mod;
+      if (!mod.configurado) {
+        this.setState({sbErro: 'Servidor não configurado — preencha supabase-config.js.'});
+        this._sessaoPronta = true; this.abrirFase(); return;
+      }
+      const eq = await import('./supabase-equipe.js');
+      this._eq = eq;
+
+      // Renovação de token, logout em outra aba e confirmação pelo link do
+      // e-mail — tudo na MESMA subscription, sem abrir um segundo canal.
+      this._offAuth = mod.aoMudarSessao(async (evento, sessao) => {
+        if (evento === 'SIGNED_OUT' && this.state.phase === 'app') { this.signOut(); return; }
+        if (evento === 'TOKEN_REFRESHED') { console.info('[tt18] sessão renovada'); return; }
+        // Somente quem está na tela esperando confirmação entra por aqui.
+        if (evento !== 'SIGNED_IN' || !sessao || !sessao.user) return;
+        if (this.state.phase !== 'login' || !this.state.aguardaCodigo) return;
+        const ok = await this.carregarPerfil(sessao.user);
+        if (ok) this.setState({phase: 'app', aguardaCodigo: false, codigo: '', senha: '', entrando: false});
+      });
+
+      const u = await mod.usuarioAtual();
+      if (u) await this.carregarPerfil(u);
+
+      this._sessaoPronta = true;
+      this.abrirFase();
+      if (this.state.email) this.aposLogin();
+    } catch (e) {
+      console.error('[tt18] boot', e);
+      this.setState({bootErro: 'Não foi possível conectar ao servidor. Verifique a internet.'});
+      this._sessaoPronta = true; this.abrirFase();
+    }
+  }
+
+  // O cargo é lido da tabela profiles — nunca inferido no frontend.
+  async carregarPerfil(user) {
+    const { perfil, error } = await this._eq.meuPerfil();
+    if (error) { console.error('[tt18] perfil', error); this.setState({bootErro: this._sb.traduzErro(error)}); return false; }
+    if (!perfil) {
+      await this._sb.sair();
+      this.setState({loginError: 'Conta sem perfil no servidor. Rode o backend.sql novamente ou peça ao administrador para cadastrar seu e-mail.', email: '', vendedorId: null});
+      return false;
+    }
+    if (!perfil.ativo) {
+      await this._sb.sair();
+      this.setState({loginError: 'Este e-mail ainda não foi liberado pelo administrador.', email: '', vendedorId: null});
+      return false;
+    }
+    this.setState({
+      email: perfil.email, vendedorId: perfil.id, perfil: perfil,
+      role: String(perfil.cargo).toLowerCase(),
+      displayName: perfil.nome || '',
+      seen: this.readSeen(perfil.email), bootErro: null, loginError: null
+    });
+    return true;
+  }
+
+  // Tudo o que só faz sentido depois de haver sessão válida.
+  aposLogin() {
+    this.initColecoes();
+    this.initSolicitacoes();
+    this.initNotificacoes();
+    this.initEquipe();
+    this.vigiarConta();
+    this.initPush();
+    // Rede de seguran\u00e7a: se algum evento de Realtime se perder, em 25s
+    // o app se realinha com o servidor sozinho.
+    clearInterval(this._pulso);
+    this._pulso = setInterval(() => {
+      if (document.visibilityState === 'visible' && this.state.vendedorId) this.recarregarTudo();
+    }, 25000);
+  }
+
+  // Web Push: registra o SW, lê o estado e revalida a assinatura sem incomodar.
+  async initPush() {
+    try {
+      const p = await import('./push.js');
+      this._push = p;
+      await p.registrarSW();
+      navigator.serviceWorker.addEventListener('message', ev => {
+        const m = ev.data || {};
+        if (m.tt18 === 'resubscribe') p.sincronizarPush(this._sb && this._sb.supabase, this.state.vendedorId);
+        if (m.tt18 === 'abrir' && m.data && m.data.tipo === 'venda') this.setState({tab: 'Vendas'});
+      });
+      await p.sincronizarPush(this._sb && this._sb.supabase, this.state.vendedorId);
+      this.setState({push: await p.estadoPush()});
+    } catch (e) { console.warn('[tt18] push', e); }
+  }
+
+  async togglePush() {
+    const p = this._push;
+    if (!p) { this.flash('Notificações indisponíveis neste navegador.'); return; }
+    const est = this.state.push || {};
+    try {
+      if (est.ativo) {
+        await p.desativarPush(this._sb && this._sb.supabase);
+        this.flash('Notificações desativadas neste aparelho.');
+      } else {
+        await p.ativarPush(this._sb && this._sb.supabase, this.state.vendedorId);
+        this.flash('Notificações ativadas neste aparelho.');
+      }
+    } catch (e) {
+      this.flash(e.message || 'Não foi possível alterar as notificações.');
+    }
+    this.setState({push: await p.estadoPush()});
+  }
+
+  // Conta apagada ou desativada no Supabase derruba a sessão em qualquer aparelho.
+  vigiarConta() {
+    if (!this._eq || !this._eq.configurado || this._offConta) return;
+    this._offConta = this._eq.vigiarMinhaConta(this.state.vendedorId, motivo => {
+      this.signOut();
+      this.setState({loginError: motivo === 'removida'
+        ? 'Sua conta foi removida pelo administrador.'
+        : 'Sua conta foi desativada pelo administrador.'});
+    });
+  }
+
+  recarregarTudo() {
+    if (!this.state.email) return;
+    this.initSolicitacoes();
+    this.initNotificacoes();
+    this.initEquipe();
+    if (this._col && this._col.configurado) this.initColecoes();
+  }
+
+  async initNotificacoes() {
+    if (!this._eq || !this._eq.configurado) return;
+    const { data, lidas, error } = await this._eq.listarNotificacoes();
+    if (error) { console.warn('[tt18] notificações', error.message); return; }
+    this.setState({notifs: data, lidas: lidas});
+    this._notifProntas = true;
+    clearInterval(this._batida);
+    this._batida = setInterval(() => {
+      if (document.visibilityState === 'visible' && this.state.vendedorId) this.puxarNotificacoes();
+    }, 3000);
+    if (this._offNotif) return;
+    this._offNotif = this._eq.assinarNotificacoes(nova => {
+      this.setState(st => {
+        if (st.notifs.some(n => n.id === nova.id)) return null;
+        return {notifs: [nova].concat(st.notifs).slice(0, 120)};
+      }, () => {
+        if (this.state.notifOn === false) return;
+        const propria = nova.autor_id === this.state.vendedorId;
+        this.flash(nova.titulo + ' · ' + nova.descricao);
+        if (nova.tipo === 'venda' && !propria) this.alertaVenda(nova);
+      });
+    });
+  }
+
+  // Rede de segurança dupla: se o Realtime perder um evento, o app
+  // busca as notificações novas sozinho a cada 8 segundos.
+  async puxarNotificacoes() {
+    if (!this._eq || !this._eq.configurado) return;
+    const r = await this._eq.listarNotificacoes();
+    if (r.error) return;
+    const conhecidas = {};
+    this.state.notifs.forEach(n => { conhecidas[n.id] = true; });
+    const novas = (r.data || []).filter(n => !conhecidas[n.id]);
+    this.setState({notifs: r.data, lidas: r.lidas});
+    if (!this._notifProntas) { this._notifProntas = true; return; }
+    novas.forEach(nova => {
+      if (this.state.notifOn === false) return;
+      const propria = nova.autor_id === this.state.vendedorId;
+      this.flash(nova.titulo + ' · ' + nova.descricao);
+      if (nova.tipo === 'venda' && !propria) this.alertaVenda(nova);
+    });
+  }
+
+  async initEquipe() {
+    if (!this._eq || !this._eq.configurado) return;
+    // todo mundo assina: o cargo pode mudar e a lista alimenta o painel.
+    if (this.state.role === 'admin' || this.state.role === 'gerente') {
+      const { data, error } = await this._eq.listarEquipe();
+      if (!error) this.setState({equipe: data});
+      else console.warn('[tt18] equipe', error.message);
+    }
+    if (this._offEq) return;
+    this._offEq = this._eq.assinarEquipe(async () => {
+      if (this.state.role === 'admin' || this.state.role === 'gerente') {
+        const r = await this._eq.listarEquipe();
+        if (!r.error) this.setState({equipe: r.data});
+      }
+      // o próprio cargo pode ter mudado
+      const p = await this._eq.meuPerfil();
+      if (p.perfil && !p.perfil.ativo) { this.signOut(); this.flash('Sua conta foi desativada.'); return; }
+      if (p.perfil && String(p.perfil.cargo).toLowerCase() !== this.state.role) {
+        const novo = String(p.perfil.cargo).toLowerCase();
+        this.setState({role: novo, perfil: p.perfil}, () => this.initEquipe());
+        this.flash('Seu nível de acesso agora é ' + CARGOS[novo] + '.');
+      }
+    });
+  }
+
+  async initSolicitacoes() {
+    const mod = this._sb;
+    if (!mod || !mod.configurado) return;
+    try {
+      const { data, error } = await mod.listar();
+      if (error) { this.setState({sbErro: 'Falha ao carregar solicitações: ' + error.message}); return; }
+      this.setState({solicitacoes: data, sbErro: null, sbOnline: true});
+      if (this._offSb) return;
+      this._offSb = mod.assinar(({tipo, row}) => {
+        const meu = this._ultimaAcao === row.id;
+        this.setState(st => {
+          let lista = st.solicitacoes.filter(r => r.id !== row.id);
+          if (tipo !== 'DELETE') lista = [row].concat(lista);
+          lista.sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)));
+          return {solicitacoes: lista};
+        }, () => {
+          if (meu) { this._ultimaAcao = null; return; }
+          if (tipo === 'INSERT') this.flash('Nova solicitação: ' + (row.cliente_nome || 'sem nome'));
+          if (tipo === 'UPDATE') this.flash('Solicitação ' + row.status + ': ' + (row.cliente_nome || ''));
+        });
+      });
+    } catch (e) {
+      this.setState({sbErro: 'Não foi possível conectar ao Supabase.'});
+    }
+  }
+
+  async criarSolicitacao(f) {
+    if (!this._sb || !this._sb.configurado) { this.setState({sheetError: 'Supabase não configurado.'}); return; }
+    if (!this.state.vendedorId) { this.setState({sheetError: 'Sessão expirada. Saia e entre novamente.'}); return; }
+    const { data, error } = await this._sb.criar({
+      vendedor_id: this.state.vendedorId || null,
+      cliente_nome: String(f.cliente || '').trim(),
+      cliente_telefone: String(f.telefone || '').trim(),
+      servico: String(f.servico || '').trim(),
+      observacao: String(f.obs || '').trim()
+    });
+    if (error) { this.setState({sheetError: 'Erro ao enviar: ' + error.message}); return; }
+    if (data) this._ultimaAcao = data.id;
+    this.setState({sheet: null});
+    this.flash('Solicitação enviada para aprovação.');
+  }
+
+  async decidirSolicitacao(id, status) {
+    if (!this._sb || !this._sb.configurado) { this.flash('Supabase não configurado.'); return; }
+    this._ultimaAcao = id;
+    const { error } = await (status === 'aprovado' ? this._sb.aprovar(id) : this._sb.recusar(id));
+    if (error) { this._ultimaAcao = null; this.flash('Erro: ' + error.message); return; }
+    this.flash(status === 'aprovado' ? 'Solicitação aprovada.' : 'Solicitação recusada.');
+  }
+
+  componentWillUnmount() {
+    if (this._offSb) this._offSb();
+    if (this._offNotif) this._offNotif();
+    if (this._offConta) this._offConta();
+    if (this._offEq) this._offEq();
+    if (this._offAuth) this._offAuth();
+    window.removeEventListener('resize', this._medir);
+    window.removeEventListener('orientationchange', this._medir);
+    window.removeEventListener('online', this._onOnline);
+    window.removeEventListener('offline', this._onOffline);
+    if (this._riser) { try { this._riser.pause(); } catch (e) {} }
+    clearTimeout(this._t); clearTimeout(this._t2); clearTimeout(this._toast); clearTimeout(this._cel);
+    clearInterval(this._imp); clearTimeout(this._flush);
+    if (this._offCol) this._offCol();
+    window.removeEventListener('pointerdown', this._destravar);
+    window.removeEventListener('touchend', this._destravar);
+    window.removeEventListener('keydown', this._destravar);
+    document.removeEventListener('visibilitychange', this._resync);
+    window.removeEventListener('focus', this._resync);
+    clearInterval(this._pulso);
+    clearInterval(this._batida);
+  }
+
+  // Recarrega coleções, notificações e equipe do servidor sem recarregar a página.
+  async recarregarTudo() {
+    if (this._recarregando) return;
+    this._recarregando = true;
+    this._remoto = this._remoto || {};
+    try {
+      if (this._col && this._col.configurado) {
+        const { dados, error } = await this._col.carregarTudo();
+        if (!error && dados) {
+          const patch = {};
+          SHARED.forEach(k => {
+            if (dados[k] === undefined) return;
+            const raw = JSON.stringify(dados[k]);
+            if (this._remoto[k] === raw) return;
+            this._remoto[k] = raw; patch[k] = dados[k];
+          });
+          if (Object.keys(patch).length) this.setState(patch);
+        }
+      }
+      if (this._eq && this._eq.configurado) {
+        const n = await this._eq.listarNotificacoes();
+        if (!n.error) this.setState({notifs: n.data, lidas: n.lidas});
+        if (this.state.role === 'admin' || this.state.role === 'gerente') {
+          const q = await this._eq.listarEquipe();
+          if (!q.error) this.setState({equipe: q.data});
+        }
+      }
+    } catch (e) { console.warn('[tt18] resync', e); }
+    this._recarregando = false;
+  }
+
+  readShared() {
+    let raw = null;
+    try { raw = localStorage.getItem('tt18-cache'); } catch (e) {}
+    if (!raw) return null;
+    try { return JSON.parse(raw); } catch (e) { return null; }
+  }
+
+  readSeen(email) {
+    try { return parseInt(localStorage.getItem('tt18-seen-' + email) || '0', 10) || 0; } catch (e) { return 0; }
+  }
+
+  // Carrega todas as coleções do Supabase e assina as mudanças em tempo real.
+  async initColecoes() {
+    try {
+      const mod = await import('./supabase-colecoes.js');
+      this._col = mod;
+      if (!mod.configurado) return;
+      const { dados, error } = await mod.carregarTudo();
+      if (error) { this.setState({sbErro: 'Coleções: ' + error.message}); return; }
+      this._remoto = this._remoto || {};
+      const patch = {};
+      SHARED.forEach(k => {
+        if (dados[k] !== undefined) { patch[k] = dados[k]; this._remoto[k] = JSON.stringify(dados[k]); }
+      });
+      this.setState(patch, () => { this._colProntas = true; });
+      if (this._offCol) return;
+      this._offCol = mod.assinarColecoes((chave, valor, autor) => {
+        if (SHARED.indexOf(chave) < 0) return;
+        const raw = JSON.stringify(valor);
+        if (this._remoto[chave] === raw) return;
+        this._remoto[chave] = raw;
+        this.aplicarRemoto(chave, valor);
+      });
+    } catch (e) {
+      this.setState({sbErro: 'Não foi possível sincronizar as coleções.'});
+    }
+  }
+
+  aplicarRemoto(chave, valor) {
+    const patch = {};
+    patch[chave] = valor;
+
+    this.setState(patch);
+  }
+
+  componentDidUpdate() { this.persist(); }
+
+  // Grava no Supabase apenas as coleções que mudaram. O localStorage vira só
+  // cache de leitura, para o app abrir instantaneamente antes da rede responder.
+  persist() {
+    if (!this._hydrated) return;
+    const s = this.state;
+    const obj = {};
+    SHARED.forEach(k => { obj[k] = s[k]; });
+    try { localStorage.setItem('tt18-cache', JSON.stringify(obj)); } catch (e) {}
+
+    if (!this._col || !this._col.configurado || !this._colProntas) return;
+    if (!s.vendedorId) return;   // sem sessão o RLS recusa e o servidor não deve ser tocado
+    this._remoto = this._remoto || {};
+    clearTimeout(this._flush);
+    this._flush = setTimeout(() => {
+      SHARED.forEach(k => {
+        const raw = JSON.stringify(s[k]);
+        if (this._remoto[k] === raw) return;
+        this._remoto[k] = raw;
+        this._col.salvar(k, s[k], this.state.email);
+      });
+    }, 250);
+  }
+
+  playRiser() {
+    try {
+      const a = new Audio('riser.mp3');
+      a.preload = "auto";
+      a.volume = 0.55;
+      this._riser = a;
+      const go = () => { try { a.currentTime = 3; } catch (e) {} const p = a.play(); if (p && p.catch) p.catch(() => {}); };
+      if (a.readyState >= 1) go(); else a.addEventListener("loadedmetadata", go, {once: true});
+    } catch (e) {}
+  }
+
+  flash(msg) { clearTimeout(this._toast); this.setState({toast: msg}); this._toast = setTimeout(() => this.setState({toast: null}), 2400); }
+
+  notify(titulo, texto, tipo, destinatario, registroId) {
+    if (!this._eq || !this._eq.configurado) return;
+    this._eq.notificar({
+      tipo: tipo || 'geral', titulo: titulo, descricao: texto,
+      destinatario: destinatario || 'todos', registroId: registroId,
+      autorNome: this.state.displayName || this.state.email
+    });
+  }
+
+  // Venda aprovada avisa todo mundo: som + notificação do sistema, mesmo com
+  // o app em segundo plano ou a tela travada (enquanto o navegador viver).
+  alertaVenda(n) {
+    this.playSaleSound();
+    // com Web Push ativo quem mostra o aviso é o service worker — não duplique
+    if (this.state.push && this.state.push.ativo) return;
+    if (typeof Notification === 'undefined' || Notification.permission !== 'granted') return;
+    try {
+      const aviso = new Notification('Venda aprovada', {
+        body: (n && n.descricao) || 'Nova venda registrada.',
+        icon: 'logo-oficial.png',
+        tag: 'venda-' + ((n && n.id) || Date.now()),
+        vibrate: [90, 60, 90, 60, 180],
+        requireInteraction: true
+      });
+      aviso.onclick = () => { window.focus(); aviso.close(); };
+    } catch (e) { console.warn('[tt18] notificação do sistema', e); }
+  }
+
+  pedirPermissaoAviso() {
+    if (typeof Notification === 'undefined') { this.flash('Este navegador não suporta avisos do sistema.'); return; }
+    if (Notification.permission === 'granted') { this.flash('Avisos de venda já estão ativos.'); return; }
+    Notification.requestPermission().then(p => {
+      this.forceUpdate();
+      this.flash(p === 'granted'
+        ? 'Pronto. Toda venda aprovada vai avisar você.'
+        : 'Avisos bloqueados. Libere nas configurações do navegador.');
+    });
+  }
+
+  playSaleSound() {
+    if (!this.state.soundOn) return;
+    this.destravarAudio();
+    try {
+      if (!this._audio) { this._audio = new Audio('sound-venda.mp3'); this._audio.preload = 'auto'; }
+      this._audio.muted = false;
+      this._audio.currentTime = 0; this._audio.volume = 0.9;
+      const p = this._audio.play();
+      // iPhone bloqueia áudio sem gesto: cai no beep do WebAudio, que passa.
+      if (p && p.catch) p.catch(() => this.beepFallback());
+    } catch (e) { this.beepFallback(); }
+  }
+
+  // Prepara o áudio no primeiro toque da tela — exigência do iOS/Android.
+  destravarAudio() {
+    if (this._audioOk) return;
+    this._audioOk = true;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) { this._ac = this._ac || new AC(); if (this._ac.state === 'suspended') this._ac.resume(); }
+      if (!this._audio) { this._audio = new Audio('sound-venda.mp3'); this._audio.preload = 'auto'; }
+      this._audio.muted = true;
+      const p = this._audio.play();
+      if (p && p.then) p.then(() => { this._audio.pause(); this._audio.currentTime = 0; this._audio.muted = false; }).catch(() => {});
+    } catch (e) {}
+  }
+
+  // Toca um sino sintético quando o mp3 é barrado pelo sistema.
+  beepFallback() {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      this._ac = this._ac || new AC();
+      if (this._ac.state === 'suspended') this._ac.resume();
+      const t = this._ac.currentTime;
+      [880, 1320].forEach((f, i) => {
+        const o = this._ac.createOscillator(), g = this._ac.createGain();
+        o.type = 'sine'; o.frequency.value = f;
+        g.gain.setValueAtTime(0, t + i * 0.14);
+        g.gain.linearRampToValueAtTime(0.35, t + i * 0.14 + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.001, t + i * 0.14 + 0.5);
+        o.connect(g); g.connect(this._ac.destination);
+        o.start(t + i * 0.14); o.stop(t + i * 0.14 + 0.55);
+      });
+      if (navigator.vibrate) navigator.vibrate([90, 60, 120]);
+    } catch (e) {}
+  }
+
+  async submitCodigo() {
+    // Confirmação por link: aqui só reconferimos se o e-mail já foi validado.
+    // Nenhum e-mail é reenviado neste caminho.
+    const e = String(this.state.email || '').trim().toLowerCase();
+    const senha = String(this.state.senha || '');
+    this.setState({entrando: true, loginError: null});
+    const r = await this._sb.entrar(e, senha);
+    if (r.error) { this.setState({entrando: false, loginError: this._sb.traduzErro(r.error)}); return; }
+    if (r.precisaCodigo || !r.user) {
+      this.setState({entrando: false, loginError: 'Ainda não confirmamos seu e-mail. Abra o link que enviamos e toque aqui de novo.'});
+      return;
+    }
+    const ok = await this.carregarPerfil(r.user);
+    this.setState({entrando: false, aguardaCodigo: false, senha: ''});
+    if (ok) this.setState({phase: 'app'});
+  }
+
+  async reenviarCodigo() {
+    const e = String(this.state.email || '').trim().toLowerCase();
+    if (!e) return;
+    const r = await this._sb.reenviarCodigo(e);
+    if (!r.error) { this.flash('Link enviado de novo. Confira a caixa de entrada e o spam.'); return; }
+    const msg = String(r.error.message || '');
+    this.flash(/rate|limit|seconds|security/i.test(msg)
+      ? 'Muitos envios seguidos. Aguarde alguns minutos e tente de novo.'
+      : 'Não foi possível reenviar agora.');
+  }
+
+  async submitEmail() {
+    if (this.state.aguardaCodigo) return this.submitCodigo();
+    const e = String(this.state.email || '').trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)) { this.setState({loginError: 'Informe um e-mail válido.'}); return; }
+    const senha = String(this.state.senha || '');
+    if (senha.length < 8) { this.setState({loginError: 'A senha precisa ter ao menos 8 caracteres.'}); return; }
+    if (!this._sb || !this._sb.configurado) { this.setState({loginError: 'Sem conexão com o servidor. Tente novamente.'}); return; }
+
+    this.setState({entrando: true, loginError: null});
+    // Um botão só: tenta entrar; se a conta não existir, cria na hora.
+    let r = await this._sb.entrar(e, senha);
+    const semConta = r.error && /invalid login|invalid credentials|user not found/i.test(String(r.error.message || ''));
+    if (semConta) {
+      // Conta nova: só nasce se o administrador já tiver cadastrado este e-mail.
+      const liberado = await this._sb.emailLiberado(e);
+      if (!liberado) {
+        this.setState({entrando: false, loginError: 'Este e-mail ainda não foi liberado. Peça ao administrador para cadastrá-lo em Equipe.'});
+        return;
+      }
+      const c = await this._sb.criarConta(e, senha);
+      // Se criar também falhou por credencial, a senha é que está errada.
+      if (c.error && /invalid login|invalid credentials/i.test(String(c.error.message || ''))) {
+        this.setState({entrando: false, loginError: 'E-mail ou senha incorretos.'});
+        return;
+      }
+      r = c;
+    }
+    if (r.error) { this.setState({entrando: false, loginError: this._sb.traduzErro(r.error)}); return; }
+    if (r.precisaCodigo) {
+      this.setState({entrando: false, aguardaCodigo: true, loginError: null});
+      return;
+    }
+    if (!r.user) { this.setState({entrando: false, loginError: 'E-mail ou senha incorretos.'}); return; }
+    const ok = await this.carregarPerfil(r.user);
+    this.setState({entrando: false, senha: ''});
+    if (!ok) return;
+    try { localStorage.setItem('tt18-email', this.state.email); } catch (er) {}
+    this.setState({phase: 'app', tab: 'home'});
+    this.aposLogin();
+  }
+
+  signOut() {
+    try { localStorage.removeItem('tt18-email'); } catch (e) {}
+    if (this._offNotif) { this._offNotif(); this._offNotif = null; }
+    if (this._offConta) { this._offConta(); this._offConta = null; }
+    if (this._offEq) { this._offEq(); this._offEq = null; }
+    if (this._offSb) { this._offSb(); this._offSb = null; }
+    if (this._sb && this._sb.sair) this._sb.sair();
+    this.setState({vendedorId: null, perfil: null, phase: 'login', email: '', senha: '', novaConta: false,
+      aguardaCodigo: false, codigo: '',
+      loginError: null, leadId: null, notifs: [], lidas: {}, equipe: [], solicitacoes: [],
+      accessOpen: false, importOpen: false, notifsOpen: false, salesOpen: false, solOpen: false,
+      sheet: null, tab: 'home'});
+  }
+
+  parseCsv(text, fileName) {
+    const lines = String(text).split(/\r?\n/).filter(l => l.trim());
+    if (!lines.length) { this.setState({importError: 'Arquivo vazio.'}); return; }
+    const delim = (lines[0].match(/;/g) || []).length > (lines[0].match(/,/g) || []).length ? ';' : ',';
+    const split = l => l.split(delim).map(c => c.trim().replace(/^"|"$/g, ''));
+    let header = split(lines[0]), body = lines.slice(1);
+    const headerLooksLikeData = header.every(h => !FIELD_HINTS.some(f => f.re.test(h)));
+    if (headerLooksLikeData) { body = lines; header = header.map((_, i) => 'Coluna ' + String.fromCharCode(65 + i)); }
+    const mapping = header.map(h => {
+      const hit = FIELD_HINTS.find(f => f.re.test(h));
+      return {col: h, campo: hit ? hit.campo : 'Ignorada'};
+    });
+    if (!mapping.some(m => m.campo === 'WhatsApp')) {
+      const idx = header.findIndex((h, i) => body.length && onlyDigits(split(body[0])[i] || '').length >= 8);
+      if (idx >= 0) mapping[idx] = {col: header[idx], campo: 'WhatsApp'};
+    }
+    if (!mapping.some(m => m.campo === 'Nome')) {
+      const idx = header.findIndex((h, i) => mapping[i].campo === 'Ignorada' && body.length && /[a-zà-ú]{3}/i.test(split(body[0])[i] || ''));
+      if (idx >= 0) mapping[idx] = {col: header[idx], campo: 'Nome'};
+    }
+    const get = (cells, campo) => { const i = mapping.findIndex(m => m.campo === campo); return i >= 0 ? (cells[i] || '') : ''; };
+    const seen = {}, existing = {};
+    this.state.leads.forEach(l => { existing[onlyDigits(l.tel)] = true; });
+    const queue = []; let dup = 0, bad = 0;
+    body.slice(0, LIMITE_IMPORT).forEach(line => {
+      const cells = split(line);
+      const tel = onlyDigits(get(cells, 'WhatsApp'));
+      const nome = get(cells, 'Nome').trim();
+      const empresa = get(cells, 'Empresa').trim();
+      if (tel.length < 8) { bad++; return; }
+      if (seen[tel] || existing[tel]) { dup++; return; }
+      seen[tel] = true;
+      queue.push({nome: nome || empresa || 'Contato ' + tel.slice(-4), empresa: empresa, tel: tel,
+        cidade: get(cells, 'Cidade'), segmento: get(cells, 'Segmento'), insta: get(cells, 'Instagram'),
+        status: get(cells, 'Status'), produto: get(cells, 'Produto'), valor: num(get(cells, 'Valor')),
+        obs: get(cells, 'Observação')});
+    });
+    if (!queue.length) { this.setState({importError: 'Nenhum contato válido encontrado no arquivo.'}); return; }
+    this.setState({importStage: 'review', importError: null, importFile: fileName, importRows: body.length,
+      importMap: mapping.filter(m => m.campo !== 'Ignorada'), importQueue: queue, importDup: dup, importBad: bad,
+      importDone: 0, importLog: []});
+  }
+
+  runImport() {
+    const queue = this.state.importQueue;
+    this.setState({importStage: 'running', importDone: 0, importLog: [], importLast: 'Iniciando…'});
+    clearInterval(this._imp);
+    this._imp = setInterval(() => {
+      const i = this.state.importDone;
+      if (i >= queue.length) {
+        clearInterval(this._imp);
+        this.setState({importStage: 'done'});
+        this.notify('IMPORTAÇÃO CONCLUÍDA', queue.length + ' contatos cadastrados como prospecção ativa.', 'lead', 'gestores');
+        return;
+      }
+      const c = queue[i];
+      const etapa = ETAPAS.indexOf(c.status) >= 0 ? c.status : 'Novo';
+      const lead = {id: 'i' + Date.now() + '-' + i, nome: c.nome, empresa: c.empresa || c.segmento || '', cidade: c.cidade || '',
+        tel: c.tel, insta: c.insta || '', origem: 'Prospecção ativa', produto: c.produto || '', valor: c.valor || 0,
+        segmento: c.segmento || '', etapa: etapa, temp: 'Frio', vendedor: '',
+        parado: 0, proxima: c.obs || 'Fazer primeiro contato',
+        hist: [['Lead importado · disponível para atendimento', stamp(), GREY]]};
+      const log = [{nome: c.nome, status: 'cadastrado'}].concat(this.state.importLog).slice(0, 5);
+      this.setState({leads: [lead].concat(this.state.leads), importDone: i + 1, importLog: log,
+        importLast: 'Cadastrado: ' + c.nome});
+    }, 45);
+  }
+
+  // Quem abre um lead sem dono assume o atendimento na hora e ele sai da
+  // lista de disponíveis dos outros vendedores.
+  assumirLead(id) {
+    const l = this.state.leads.find(x => x.id === id);
+    const eu = this.state.displayName || this.state.email;
+    if (l && !l.vendedor) {
+      const marcado = Object.assign({}, l, {
+        vendedor: eu, donoId: this.state.vendedorId,
+        hist: [['Atendimento assumido por ' + eu, stamp(), '#fff']].concat(l.hist || [])
+      });
+      this.setState({leads: this.state.leads.map(x => x.id === id ? marcado : x)});
+      this.gravarLeadAgora(marcado);
+      this.notify('LEAD ASSUMIDO', eu + ' assumiu ' + l.nome + '.', 'lead', 'gestores', String(id));
+    }
+    this.setState({leadId: id});
+  }
+
+  // Grava UM lead direto no servidor, mesclando com a cópia mais recente de lá.
+  // Sem isso, dois vendedores clicando ao mesmo tempo sobrescrevem um ao outro.
+  async gravarLeadAgora(lead) {
+    if (!this._col || !this._col.configurado) return;
+    try {
+      const { dados } = await this._col.carregarTudo();
+      const base = (dados && Array.isArray(dados.leads)) ? dados.leads : this.state.leads;
+      const jaTem = base.find(x => x.id === lead.id);
+      // outro vendedor chegou primeiro: respeita quem está lá
+      if (jaTem && jaTem.vendedor && jaTem.vendedor !== lead.vendedor) {
+        this.setState({leads: base});
+        this._remoto.leads = JSON.stringify(base);
+        this.flash(jaTem.vendedor + ' assumiu este lead primeiro.');
+        return;
+      }
+      const merged = jaTem ? base.map(x => x.id === lead.id ? lead : x) : base.concat([lead]);
+      this._remoto.leads = JSON.stringify(merged);
+      this.setState({leads: merged});
+      await this._col.salvar('leads', merged, this.state.email);
+    } catch (e) { console.warn('[tt18] gravação de lead', e); }
+  }
+
+  // Apaga UM lead no servidor mesclando com a cópia mais recente de lá.
+  async apagarLeadAgora(id) {
+    if (!this._col || !this._col.configurado) return;
+    try {
+      const { dados } = await this._col.carregarTudo();
+      const base = (dados && Array.isArray(dados.leads)) ? dados.leads : this.state.leads;
+      const merged = base.filter(x => x.id !== id);
+      this._remoto = this._remoto || {};
+      this._remoto.leads = JSON.stringify(merged);
+      this.setState({leads: merged});
+      await this._col.salvar('leads', merged, this.state.email);
+    } catch (e) { console.warn('[tt18] exclusão de lead', e); }
+  }
+
+  openSheet(kind) {
+    const lead = this.state.leads.find(l => l.id === this.state.leadId);
+    const form = kind === 'sale' ? {cliente: lead ? lead.nome : '', valor: lead && lead.valor ? String(lead.valor) : ''}
+      : kind === 'newlead' ? {nome: '', whats: '', valor: ''}
+      : kind === 'editlead' ? (lead ? {nome: lead.nome || '', whats: lead.tel || '', empresa: lead.empresa || '', produto: lead.produto || '', valor: lead.valor ? String(lead.valor) : '', obs: lead.obs || ''} : {})
+      : kind === 'follow' ? {data: '', nota: ''}
+      : kind === 'goal' ? {valor: this.state.goal ? String(this.state.goal) : ''}
+      : kind === 'solicitacao' ? {cliente: '', telefone: '', servico: '', obs: ''}
+      : kind === 'despesa' ? {nome: '', valor: ''}
+      : kind === 'membro' ? {nome: '', email: ''}
+      : kind === 'produto' ? {nome: '', preco: '', comissao: ''}
+      : kind === 'treino' ? {titulo: '', link: '', nota: ''}
+      : kind === 'name' ? {nome: this.state.displayName || ''}
+      : {nota: ''};
+    const chip = kind === 'sale' ? 'Pix' : kind === 'activity' ? 'WhatsApp' : kind === 'stage' ? (lead ? lead.etapa : 'Novo')
+      : kind === 'treino' ? 'Vídeo do YouTube' : kind === 'produto' ? 'Serviço' : kind === 'despesa' ? 'Fixa'
+      : kind === 'membro' ? 'Vendedor' : kind === 'cargo' ? (this.state.membroAlvo ? CARGOS[this.state.membroAlvo.cargo] : 'Vendedor') : kind === 'newlead' ? 'Instagram' : kind === 'editlead' ? (lead ? lead.temp : 'Frio') : kind === 'role' ? 'Vendedor' : null;
+    this.setState({sheet: kind, form, chip, sheetError: null,
+      chip2: kind === 'produto' ? 'Porcentagem' : null,
+      produtoId: kind === 'sale'
+        ? ((lead && (this.state.produtos || []).find(p => p.nome === lead.produto) || {}).id
+           || ((this.state.produtos || []).length === 1 ? this.state.produtos[0].id : null))
+        : null});
+  }
+
+  confirm() {
+    const k = this.state.sheet, f = this.state.form, lead = this.state.leads.find(l => l.id === this.state.leadId);
+    const patchLead = (patch, item) => this.state.leads.map(l => l.id === lead.id
+      ? Object.assign({}, l, patch, {hist: [item].concat(l.hist)}) : l);
+
+    if (k === 'solicitacao') {
+      if (!String(f.cliente || '').trim()) { this.setState({sheetError: 'Informe o cliente.'}); return; }
+      if (onlyDigits(f.telefone).length < 8) { this.setState({sheetError: 'Informe um telefone válido.'}); return; }
+      this.criarSolicitacao(f); return;
+    }
+    if (k === 'despesa') {
+      const n = String(f.nome || '').trim(); const v = num(f.valor);
+      if (!n) { this.setState({sheetError: 'Informe a descrição da despesa.'}); return; }
+      if (!v) { this.setState({sheetError: 'Informe o valor.'}); return; }
+      this.setState({despesas: (this.state.despesas || []).concat([{id: 'd' + Date.now(), nome: n, valor: v, tipo: this.state.chip, quando: stamp()}]), sheet: null});
+      this.flash('Despesa lançada.'); return;
+    }
+    if (k === 'produto') {
+      const nome = String(f.nome || '').trim();
+      if (!nome) { this.setState({sheetError: 'Informe o nome do produto.'}); return; }
+      const fixo = this.state.chip2 === 'Valor fixo';
+      const p = {id: 'p' + Date.now(), nome: nome, preco: num(f.preco),
+        comissao: num(f.comissao), comissaoFixa: fixo, tipo: this.state.chip};
+      this.setState({produtos: this.state.produtos.concat([p]), sheet: null});
+      const quanto = !p.comissao ? 'sem comissão' : (fixo ? 'comissão de ' + fmt(p.comissao) + ' por venda' : 'comissão de ' + p.comissao + '%');
+      this.notify('NOVO PRODUTO', nome + ' entrou no catálogo com ' + quanto + '.', 'crm', 'todos', p.id);
+      this.flash('Produto adicionado.'); return;
+    }
+    if (k === 'treino') {
+      const titulo = String(f.titulo || '').trim();
+      const link = String(f.link || '').trim();
+      if (!titulo) { this.setState({sheetError: 'Informe o título do material.'}); return; }
+      if (!/^https?:\/\//i.test(link)) { this.setState({sheetError: 'Cole o link completo (começando com https://).'}); return; }
+      const t = {id: 't' + Date.now(), titulo: titulo, link: link, nota: String(f.nota || '').trim(), tipo: this.state.chip, quando: stamp()};
+      this.setState({treinos: [t].concat(this.state.treinos), sheet: null});
+      this.notify('NOVO TREINAMENTO', titulo + ' foi publicado na aba Treino.', 'crm', 'todos', t.id);
+      this.flash('Material publicado.'); return;
+    }
+    if (k === 'name') {
+      const n = String(f.nome || '').trim();
+      if (!n) { this.setState({sheetError: 'Informe seu nome.'}); return; }
+      const antigo = this.state.displayName || this.state.email;
+      if (this._eq && this._eq.configurado) this._eq.salvarNome(n);
+      this.setState({displayName: n, sheet: null,
+        sales: this.state.sales.map(v => v.vendedor === antigo ? Object.assign({}, v, {vendedor: n}) : v),
+        leads: this.state.leads.map(l => l.vendedor === antigo ? Object.assign({}, l, {vendedor: n}) : l)});
+      this.flash('Nome atualizado.'); return;
+    }
+    if (k === 'goal') {
+      const v = num(f.valor);
+      if (!v) { this.setState({sheetError: 'Informe o valor da meta.'}); return; }
+      this.setState({goal: v, sheet: null}); this.flash('Meta do mês definida.'); return;
+    }
+    if (k === 'newlead') {
+      if (!String(f.nome || '').trim()) { this.setState({sheetError: 'Informe o nome do lead.'}); return; }
+      if (onlyDigits(f.whats).length < 8) { this.setState({sheetError: 'Informe um WhatsApp válido.'}); return; }
+      const novo = {id: 'l' + Date.now(), nome: f.nome.trim(), empresa: '', cidade: '', tel: f.whats, insta: '',
+        origem: this.state.chip, produto: '', valor: num(f.valor), etapa: 'Novo', temp: 'Morno',
+        vendedor: this.state.email, parado: 0, proxima: 'Fazer primeiro contato',
+        hist: [['Lead criado · ' + this.state.chip, stamp(), GREY]]};
+      this.setState({leads: [novo].concat(this.state.leads), sheet: null, tab: 'leads'});
+      this.notify('NOVO LEAD', novo.nome + ' entrou no funil por ' + this.state.chip + '.', 'lead', 'gestores', novo.id);
+      this.flash('Lead criado.'); return;
+    }
+    if (k === 'editlead') {
+      const alvo = this.state.leads.find(l => l.id === this.state.leadId);
+      if (!alvo) { this.setState({sheet: null}); return; }
+      if (!String(f.nome || '').trim()) { this.setState({sheetError: 'Informe o nome do lead.'}); return; }
+      if (onlyDigits(f.whats).length < 8) { this.setState({sheetError: 'Informe um WhatsApp válido.'}); return; }
+      const atualizado = Object.assign({}, alvo, {
+        nome: f.nome.trim(), tel: f.whats, empresa: String(f.empresa || '').trim(),
+        produto: String(f.produto || '').trim(), valor: num(f.valor), obs: String(f.obs || '').trim(),
+        temp: this.state.chip || alvo.temp, parado: 0,
+        hist: [['Ficha editada por ' + (this.state.displayName || this.state.email), stamp(), '#fff']].concat(alvo.hist || [])
+      });
+      this.setState({leads: this.state.leads.map(l => l.id === alvo.id ? atualizado : l), sheet: null});
+      this.gravarLeadAgora(atualizado);
+      this.notify('LEAD ATUALIZADO', atualizado.nome + ' teve a ficha editada.', 'lead_atualizado', 'gestores', atualizado.id);
+      this.flash('Lead atualizado.'); return;
+    }
+    if (k === 'apagarlead') {
+      const alvo = this.state.leads.find(l => l.id === this.state.leadId);
+      if (!alvo) { this.setState({sheet: null}); return; }
+      const restantes = this.state.leads.filter(l => l.id !== alvo.id);
+      this.setState({leads: restantes, sheet: null, leadId: null});
+      this.apagarLeadAgora(alvo.id);
+      this.notify('LEAD EXCLUÍDO', alvo.nome + ' foi removido do funil.', 'lead_atualizado', 'gestores');
+      this.flash('Lead excluído.'); return;
+    }
+    if (k === 'membro') {
+      const em = String(f.email || '').trim().toLowerCase();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { this.setState({sheetError: 'Informe um e-mail válido.'}); return; }
+      const cargo = String(this.state.chip || 'Vendedor').toLowerCase();
+      this._eq.addMembro({email: em, nome: String(f.nome || '').trim(), cargo: cargo, autor: this.state.email})
+        .then(({error}) => {
+          if (error) { this.setState({sheetError: this._sb.traduzErro(error)}); return; }
+          this.setState({sheet: null});
+          this.notify(cargo === 'vendedor' ? 'NOVO VENDEDOR' : 'NOVO ' + cargo.toUpperCase(),
+            em + ' foi cadastrado como ' + CARGOS[cargo] + '.', cargo === 'gerente' ? 'gerente' : 'vendedor', 'gestores');
+          this.flash('Cadastrado. Peça para essa pessoa criar a senha dela no primeiro acesso.');
+          this.initEquipe();
+        });
+      return;
+    }
+    if (k === 'cargo') {
+      const alvo = this.state.membroAlvo; if (!alvo) { this.setState({sheet: null}); return; }
+      const cargo = String(this.state.chip || 'Vendedor').toLowerCase();
+      this._eq.atualizarMembro(alvo.email, {cargo: cargo}).then(({error}) => {
+        if (error) { this.setState({sheetError: this._sb.traduzErro(error)}); return; }
+        this.setState({sheet: null, membroAlvo: null});
+        this.notify('ALTERAÇÃO DE ACESSO', alvo.email + ' agora é ' + CARGOS[cargo] + '.', 'status', 'gestores');
+        this.flash('Cargo atualizado.');
+        this.initEquipe();
+      });
+      return;
+    }
+    if (k === 'sale') {
+      const cliente = String(f.cliente || (lead ? lead.nome : '')).trim();
+      const v = num(f.valor);
+      if (!cliente) { this.setState({sheetError: 'Informe o cliente da venda.'}); return; }
+      if (!v) { this.setState({sheetError: 'Informe o valor da venda.'}); return; }
+      if ((this.state.produtos || []).length && !this.state.produtoId) {
+        this.setState({sheetError: 'Escolha o produto vendido.'}); return;
+      }
+      const escolhido = (this.state.produtos || []).find(p => p.id === this.state.produtoId);
+      const nomeProduto = escolhido ? escolhido.nome : String(f.produto || (lead && lead.produto) || '').trim();
+      // A comissão vem do produto: porcentagem ou valor fixo por venda.
+      const bruto = escolhido ? Number(escolhido.comissao) || 0 : 0;
+      const fixa = !!(escolhido && escolhido.comissaoFixa);
+      const taxa = fixa ? 0 : bruto;
+      const com = fixa ? bruto : Math.round(v * bruto) / 100;
+      const vendedor = (lead && lead.vendedor) || this.state.displayName || this.state.email;
+      const faturamentoAtual = this.state.sales.reduce((a, x) => a + x.valor, 0);
+      const leads = lead ? patchLead({etapa: 'Ganho', temp: 'Quente', parado: 0, proxima: 'Onboarding a agendar', valor: v},
+        ['Venda aprovada · ' + fmt(v), stamp(), RED]) : this.state.leads;
+      const sale = {cliente, valor: v, comissao: com, taxa: taxa, vendedor, produto: nomeProduto, forma: this.state.chip, quando: stamp(), ts: Date.now()};
+      this.setState({leads, sheet: null, sales: this.state.sales.concat([sale]),
+        celebrate: true, saleValue: fmt(v), saleCommission: fmt(com)});
+      this.notify('VENDA APROVADA', (vendedor || 'Você') + ' registrou ' + fmt(v) + ' com ' + cliente + '.', 'venda', 'todos');
+      if (this.state.goal && (faturamentoAtual + v) >= this.state.goal && faturamentoAtual < this.state.goal) {
+        this.notify('META ATINGIDA', 'A meta de ' + fmt(this.state.goal) + ' foi batida.', 'meta', 'todos');
+      }
+      this.playSaleSound();
+      clearTimeout(this._cel); this._cel = setTimeout(() => this.setState({celebrate: false}), 3600);
+      return;
+    }
+    if (!lead) { this.setState({sheetError: 'Abra o lead para registrar esta ação.'}); return; }
+    if (k === 'activity') {
+      const leads = patchLead({parado: 0}, [this.state.chip + (f.nota ? ' · ' + f.nota : ''), stamp(), '#fff']);
+      this.setState({leads, sheet: null}); this.flash('Atividade registrada.'); return;
+    }
+    if (k === 'follow') {
+      if (!String(f.data || '').trim()) { this.setState({sheetError: 'Informe quando retornar.'}); return; }
+      const leads = patchLead({proxima: f.nota || 'Follow-up ' + f.data, parado: 0},
+        ['Follow-up agendado · ' + f.data, stamp(), '#fff']);
+      this.setState({leads, sheet: null}); this.flash('Follow-up agendado.'); return;
+    }
+    if (k === 'stage') {
+      const leads = patchLead({etapa: this.state.chip, parado: 0}, ['Etapa alterada para ' + this.state.chip, stamp(), '#fff']);
+      this.setState({leads, sheet: null, etapa: this.state.chip}); this.flash('Etapa atualizada.'); return;
+    }
+    this.setState({sheet: null});
+  }
+
+  chipList(names) {
+    return names.map(n => {
+      const on = this.state.chip === n;
+      return {nome: n, bg: on ? RED : '#131316', bd: on ? RED : 'rgba(255,255,255,.11)', fg: '#fff',
+        select: () => this.setState({chip: n})};
+    });
+  }
+
+  renderVals() {
+    const s = this.state;
+    const vw = s.vw || (typeof window !== 'undefined' && window.innerWidth) || 390;
+    const vh = s.vh || (typeof window !== 'undefined' && window.innerHeight) || 800;
+    const split = vw >= 900;                  // notebook, desktop, tablet deitado
+    const baixo = vh < 620;                   // teclado aberto ou tela curta
+    const alturaArte = Math.max(160, vh * 0.42);
+    const meMember = s.perfil || (s.equipe || []).find(m => m.email === s.email) || {};
+    const me = meMember.nome || s.displayName || s.email;
+    const soVendedor = s.role === 'vendedor';
+    const leads = soVendedor ? s.leads.filter(l => !l.vendedor || l.vendedor === me || l.vendedor === s.email) : s.leads;
+    const sales = soVendedor ? s.sales.filter(v => v.vendedor === me || v.vendedor === s.email) : s.sales;
+    const faturamento = sales.reduce((a, v) => a + v.valor, 0);
+    const comissao = sales.reduce((a, v) => a + v.comissao, 0);
+    const pct = s.goal ? Math.min(100, Math.round(faturamento / s.goal * 100)) : 0;
+    const lead = leads.find(l => l.id === s.leadId);
+    const abertos = leads.filter(l => l.etapa !== 'Ganho' && l.etapa !== 'Perdido');
+    const pipelineValor = abertos.reduce((a, l) => a + l.valor, 0);
+    const stale = abertos.filter(l => l.parado > 3);
+    const q = s.query.trim().toLowerCase();
+    const meuLead = l => l.vendedor && (l.vendedor === me || l.vendedor === s.email || l.donoId === s.vendedorId);
+    const filtered = leads.filter(l => {
+      const t = s.tempFilter;
+      if (t === 'Meus leads' && !meuLead(l)) return false;
+      if (t === 'Disponíveis' && l.vendedor) return false;
+      if (t !== 'Todos' && t !== 'Meus leads' && t !== 'Disponíveis' && l.temp !== t) return false;
+      return !q || (l.nome + ' ' + l.empresa + ' ' + l.produto).toLowerCase().indexOf(q) >= 0;
+    });
+    const stageLeads = leads.filter(l => l.etapa === s.etapa);
+    const hour = new Date().getHours();
+    const nome = meMember.nome || s.displayName || (s.email ? s.email.split('@')[0].replace(/[._-]+/g, ' ') : '');
+    const roleNames = {admin: 'Administrador', gerente: 'Gerente', vendedor: 'Vendedor'};
+
+    const byPerson = {};
+    sales.forEach(v => { const k = v.vendedor || '—'; byPerson[k] = byPerson[k] || {valor: 0, n: 0}; byPerson[k].valor += v.valor; byPerson[k].n++; });
+    const ranking = Object.keys(byPerson).map(k => ({nome: k, valor: byPerson[k].valor, n: byPerson[k].n}))
+      .sort((a, b) => b.valor - a.valor);
+
+    const sheetMap = {
+      sale: {title: 'Registrar venda', sub: 'A comissão vem do produto escolhido no catálogo.', cta: 'Aprovar venda',
+        fields: [{k:'cliente',label:'Cliente',ph:'Nome do cliente'},{k:'valor',label:'Valor (R$)',ph:'997,90'}],
+        produtos: true,
+        chips: ['Pix','Cartão','Boleto','Transferência'], chipsLabel: 'Forma de pagamento'},
+      activity: {title: 'Registrar atividade', sub: 'Entra no histórico do lead e zera o tempo parado.', cta: 'Salvar atividade',
+        fields: [{k:'nota',label:'Observação',ph:'O que aconteceu?'}], chips: ['WhatsApp','Ligação','Reunião','Proposta','Observação'], chipsLabel: 'Tipo'},
+      follow: {title: 'Criar follow-up', sub: 'Nenhum lead sem próximo passo.', cta: 'Agendar',
+        fields: [{k:'data',label:'Quando',ph:'Ex: 05/09 às 10:00'},{k:'nota',label:'Próxima ação',ph:'O que precisa ser feito'}], chips: null},
+      stage: {title: 'Alterar etapa', sub: 'Mova a oportunidade no pipeline.', cta: 'Confirmar etapa', fields: [], chips: ETAPAS, chipsLabel: 'Etapa'},
+      newlead: {title: 'Novo lead', sub: 'O essencial agora; o resto você completa na ficha.', cta: 'Criar lead',
+        fields: [{k:'nome',label:'Nome',ph:'Nome do contato'},{k:'whats',label:'WhatsApp',ph:'DDD + número'},{k:'valor',label:'Valor potencial (R$)',ph:'opcional'}],
+        chips: ['Instagram','WhatsApp','Indicação','Prospecção ativa','Site','Anúncio','Evento'], chipsLabel: 'Origem'},
+      editlead: {title: 'Editar lead', sub: 'Corrija ou complete as informações deste contato.', cta: 'Salvar alterações',
+        fields: [{k:'nome',label:'Nome',ph:'Nome do contato'},{k:'whats',label:'WhatsApp',ph:'DDD + número'},
+          {k:'empresa',label:'Empresa',ph:'opcional'},{k:'produto',label:'Produto de interesse',ph:'opcional'},
+          {k:'valor',label:'Valor potencial (R$)',ph:'opcional'},{k:'obs',label:'Observação',ph:'opcional'}],
+        chips: ['Quente','Morno','Frio'], chipsLabel: 'Temperatura'},
+      apagarlead: {title: 'Excluir lead', sub: 'O contato sai do funil para todos. Não dá para desfazer.', cta: 'Excluir definitivamente',
+        fields: [], chips: null},
+      name: {title: 'Editar nome', sub: 'Como seu nome aparece no app e no ranking.', cta: 'Salvar nome',
+        fields: [{k:'nome',label:'Nome',ph:'Seu nome'}], chips: null},
+      solicitacao: {title: 'Nova solicitação', sub: 'Vai para o administrador aprovar. Sincroniza entre aparelhos.', cta: 'Enviar solicitação',
+        fields: [{k:'cliente',label:'Cliente',ph:'Nome do cliente'},{k:'telefone',label:'Telefone',ph:'DDD + número'},
+          {k:'servico',label:'Serviço',ph:'O que foi negociado'},{k:'obs',label:'Observação',ph:'opcional'}], chips: null},
+      despesa: {title: 'Nova despesa', sub: 'Entra no cálculo do lucro. Visível só para o administrador.', cta: 'Lançar despesa',
+        fields: [{k:'nome',label:'Descrição',ph:'Ex: tráfego pago'},{k:'valor',label:'Valor (R$)',ph:'997,90'}],
+        chips: ['Fixa','Variável','Time','Mídia','Ferramenta'], chipsLabel: 'Tipo'},
+      produto: {title: 'Novo produto', sub: 'Entra no catálogo e fica disponível para o time vender.', cta: 'Adicionar produto',
+        fields: [{k:'nome',label:'Nome do produto',ph:'Ex: Site institucional'},{k:'preco',label:'Preço (R$)',ph:'997,90'},{k:'comissao',label:'Comissão',ph:'0 = sem comissão'}],
+        chips2: ['Porcentagem','Valor fixo'], chips2Label: 'Comissão em',
+        chips: ['Serviço','Recorrente','Combo','Produto digital'], chipsLabel: 'Tipo'},
+      treino: {title: 'Novo material', sub: 'Vídeo do YouTube, PDF ou playbook para o time.', cta: 'Publicar material',
+        fields: [{k:'titulo',label:'Título',ph:'Ex: Quebra de objeções por WhatsApp'},{k:'link',label:'Link',ph:'https://'},{k:'nota',label:'Descrição',ph:'opcional'}],
+        chips: ['Vídeo do YouTube','PDF','Playbook'], chipsLabel: 'Tipo de material'},
+      goal: {title: 'Meta do mês', sub: 'Usada no acompanhamento da Home e do ranking.', cta: 'Salvar meta',
+        fields: [{k:'valor',label:'Valor da meta (R$)',ph:'0'}], chips: null},
+      membro: {title: 'Cadastrar pessoa', sub: 'Ela entra direto com e-mail e a senha que criar. Sem pedir aprovação.', cta: 'Cadastrar',
+        fields: [{k:'nome',label:'Nome',ph:'Nome completo'},{k:'email',label:'E-mail',ph:'nome@empresa.com'}],
+        chips: ['Vendedor','Gerente','Admin'], chipsLabel: 'Cargo'},
+      cargo: {title: 'Alterar cargo', sub: s.membroAlvo ? s.membroAlvo.email : '', cta: 'Salvar cargo',
+        fields: [], chips: ['Vendedor','Gerente','Admin'], chipsLabel: 'Cargo'}
+    };
+    const sh = sheetMap[s.sheet] || null;
+    const setField = k => e => this.setState({form: Object.assign({}, this.state.form, {[k]: e.target.value}), sheetError: null});
+    const navc = t => s.tab === t ? '#fff' : '#5E5E64';
+
+    return {
+      showSplash: s.phase === 'splash',
+      appVis: s.phase === 'app' ? 'visible' : 'hidden',
+      showLogin: s.phase === 'login',
+      // Layout do login calculado do viewport real: em tela larga vira duas
+      // colunas (arte | formulário); em tela estreita a arte fica no topo.
+      capaSrc: split ? 'capa-mac.png' : 'capa-mobile.png',
+      capaPos: split ? 'left center' : 'center center',
+      loginDir: split ? 'row' : 'column',
+      artFlex: split ? '1 1 0%' : '1 1 auto',
+      artMin: split ? '100dvh' : (baixo ? '120px' : Math.round(alturaArte) + 'px'),
+      formW: split ? Math.min(460, Math.round(vw * 0.42)) + 'px' : '100%',
+      formPad: split ? '40px 48px' : '18px 22px calc(26px + env(safe-area-inset-bottom))',
+      formBg: split
+        ? 'linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,.72) 22%, rgba(0,0,0,.92) 100%)'
+        : 'transparent',
+      bootErro: s.bootErro,
+      offline: !s.online,
+      email: s.email, setEmail: e => this.setState({email: e.target.value, loginError: null}),
+      senha: s.senha, setSenha: e => this.setState({senha: e.target.value, loginError: null}),
+      codigo: s.codigo || '',
+      setCodigo: e => this.setState({codigo: e.target.value.replace(/\D/g, '').slice(0, 6), loginError: null}),
+      pedindoCodigo: !!s.aguardaCodigo,
+      pedindoSenha: !s.aguardaCodigo,
+      codigoAviso: 'Enviamos um link de confirmação para ' + (s.email || 'seu e-mail') + '. Abra o e-mail, clique no link e você entra automaticamente. Isso só acontece no primeiro acesso.',
+      reenviar: () => this.reenviarCodigo(),
+      loginError: s.loginError,
+      loginGoogle: () => this.submitEmail(),
+      novaConta: s.novaConta,
+      toggleConta: () => this.setState(s.aguardaCodigo
+        ? {aguardaCodigo: false, codigo: '', email: '', senha: '', loginError: null}
+        : {novaConta: !s.novaConta, loginError: null}),
+      loginCta: s.entrando ? 'Entrando…' : (s.aguardaCodigo ? 'Já confirmei — entrar' : 'Entrar'),
+      loginAlterna: s.aguardaCodigo ? 'Usar outro e-mail' : 'Primeiro acesso — criar minha senha',
+      senhaPh: 'sua senha (mín. 8 caracteres)',
+      loginSub: 'Sistema operacional comercial da Todos Temos 18.',
+      backToLogin: () => this.setState({phase: 'login', senha: '', loginError: null}),
+      signOut: () => this.signOut(),
+
+      greeting: (hour < 12 ? 'Bom dia' : hour < 18 ? 'Boa tarde' : 'Boa noite') + (nome ? ', ' + nome.split(' ')[0] : '') + '.',
+      roleLabel: roleNames[s.role] || 'Vendedor',
+      userName: nome || 'Sua conta', userInitials: initials(nome || 'TT'),
+      isAdmin: s.role === 'admin',
+      solOpen: s.solOpen,
+      openSol: () => this.setState({solOpen: true}),
+      closeSol: () => this.setState({solOpen: false}),
+      openNovaSol: () => this.openSheet('solicitacao'),
+      sbErro: s.sbErro,
+      sbOnline: s.sbOnline,
+      sbStatus: s.sbOnline ? (s.vendedorId ? 'Conectado e autenticado' : 'Conectado · sem sessão Supabase') : 'Offline',
+      sbStatusCor: s.sbOnline && s.vendedorId ? '#3FBF6A' : s.sbOnline ? '#E0A430' : '#77777C',
+      sbPrecisaAuth: false,
+      sbCtaBg: '#FF1E1E', sbCtaFg: '#fff', sbCtaCursor: 'pointer',
+      solCount: String(s.solicitacoes.length),
+      solPendentes: String(s.solicitacoes.filter(r => r.status === 'pendente').length),
+      temSolPendente: s.solicitacoes.some(r => r.status === 'pendente'),
+      semSolicitacoes: s.solicitacoes.length === 0,
+      solicitacoes: s.solicitacoes.map(r => ({
+        cliente: r.cliente_nome || 'Sem nome',
+        sub: [r.servico, r.cliente_telefone].filter(Boolean).join(' · '),
+        obs: r.observacao || '',
+        quando: r.created_at ? new Date(r.created_at).toLocaleString('pt-BR') : '',
+        status: String(r.status || 'pendente').toUpperCase(),
+        statusBg: r.status === 'aprovado' ? '#0B1A0F' : r.status === 'recusado' ? '#12090A' : '#171719',
+        statusFg: r.status === 'aprovado' ? '#3FBF6A' : r.status === 'recusado' ? '#FF5252' : '#B9B9BE',
+        podeDecidir: s.role === 'admin' && !!s.vendedorId && r.status === 'pendente',
+        aprovar: () => this.decidirSolicitacao(r.id, 'aprovado'),
+        recusar: () => this.decidirSolicitacao(r.id, 'recusado')
+      })),
+      isGestor: s.role === 'admin' || s.role === 'gerente',
+      finOpen: s.finOpen,
+      openFin: () => this.setState({finOpen: true}),
+      closeFin: () => this.setState({finOpen: false}),
+      openDespesa: () => this.openSheet('despesa'),
+      finFaturamento: fmt(s.sales.reduce((a, v) => a + v.valor, 0)),
+      finComissoes: fmt(s.sales.reduce((a, v) => a + v.comissao, 0)),
+      finDespesas: fmt((s.despesas || []).reduce((a, d) => a + d.valor, 0)),
+      finLucro: fmt(s.sales.reduce((a, v) => a + v.valor, 0)
+        - s.sales.reduce((a, v) => a + v.comissao, 0)
+        - (s.despesas || []).reduce((a, d) => a + d.valor, 0)),
+      finVendas: String(s.sales.length),
+      finTicket: s.sales.length ? fmt(Math.round(s.sales.reduce((a, v) => a + v.valor, 0) / s.sales.length)) : '—',
+      finVendedores: (function () {
+        const map = {};
+        s.sales.forEach(v => {
+          const k = v.vendedor || '—';
+          map[k] = map[k] || {valor: 0, com: 0, n: 0, prod: {}, clientes: []};
+          map[k].valor += v.valor; map[k].com += v.comissao; map[k].n++;
+          const p = v.produto || 'Sem produto';
+          map[k].prod[p] = (map[k].prod[p] || 0) + 1;
+          if (map[k].clientes.indexOf(v.cliente) < 0) map[k].clientes.push(v.cliente);
+        });
+        return Object.keys(map).sort((a, b) => map[b].valor - map[a].valor).map((k, i) => {
+          const m = map[k];
+          const top = Object.keys(m.prod).sort((a, b) => m.prod[b] - m.prod[a])[0] || '—';
+          return {nome: k, pos: String(i + 1), valor: fmt(m.valor), comissao: fmt(m.com) + ' em comissão',
+            vendas: m.n + (m.n === 1 ? ' venda' : ' vendas'), top: 'Mais vendeu: ' + top,
+            clientes: m.clientes.slice(0, 6).join(', '),
+            bd: i === 0 ? 'rgba(255,30,30,.35)' : 'rgba(255,255,255,.09)',
+            posCor: i === 0 ? RED : '#5E5E64'};
+        });
+      })(),
+      finSemVendas: s.sales.length === 0,
+      despesas: (s.despesas || []).map((d, i) => ({
+        nome: d.nome, tipo: d.tipo, quando: d.quando, valor: fmt(d.valor),
+        remove: () => { this.setState({despesas: s.despesas.filter((_, j) => j !== i)}); this.flash('Despesa removida.'); }
+      })),
+      semDespesas: !(s.despesas || []).length,
+      openName: () => this.openSheet('name'),
+      salesOpen: s.salesOpen,
+      openSales: () => this.setState({salesOpen: true}),
+      closeSales: () => this.setState({salesOpen: false}),
+      salesCount: String(s.sales.length), noSales: s.sales.length === 0,
+      salesTotal: fmt(s.sales.reduce((a, v) => a + v.valor, 0)),
+      salesList: s.sales.map((v, i) => ({
+        cliente: v.cliente, valor: fmt(v.valor), sub: [v.vendedor, v.forma].filter(Boolean).join(' · '),
+        quando: v.quando,
+        remove: () => {
+          if (s.role !== 'admin') { this.flash('Apenas o administrador pode remover vendas.'); return; }
+          this.setState({sales: s.sales.filter((_, j) => j !== i)});
+          this.notify('VENDA REMOVIDA', v.cliente + ' · ' + fmt(v.valor) + ' foi removida por ' + (nome || s.email) + '.', 'venda_cancelada', 'gestores');
+          this.flash('Venda removida.');
+        }
+      })),
+      unread: String(s.notifs.filter(n => !s.lidas[n.id] && n.autor_id !== s.vendedorId).length),
+      hasUnread: s.notifs.filter(n => !s.lidas[n.id] && n.autor_id !== s.vendedorId).length > 0,
+
+      isHome: s.tab === 'home', isCrm: s.tab === 'crm', isLeads: s.tab === 'leads', isMeta: s.tab === 'meta', isPerfil: s.tab === 'perfil',
+      isProdutos: s.tab === 'produtos', isTreino: s.tab === 'treino',
+      navProdutos: navc('produtos'), navTreino: navc('treino'),
+      goProdutos: () => this.setState({tab: 'produtos'}), goTreino: () => this.setState({tab: 'treino'}),
+      openProduto: () => this.openSheet('produto'), openTreino: () => this.openSheet('treino'),
+      produtosCount: s.produtos.length + (s.produtos.length === 1 ? ' produto' : ' produtos'),
+      noProdutos: s.produtos.length === 0,
+      produtos: s.produtos.map((p, i) => ({
+        nome: p.nome, tipo: p.tipo, preco: p.preco ? fmt(p.preco) : 'A combinar',
+        comissao: !Number(p.comissao) ? 'sem comissão' : (p.comissaoFixa ? fmt(p.comissao) + ' por venda' : p.comissao + '% de comissão'),
+        remove: () => {
+          if (s.role === 'vendedor') { this.flash('Apenas gestores editam o catálogo.'); return; }
+          this.setState({produtos: s.produtos.filter((_, j) => j !== i)}); this.flash('Produto removido.');
+        }
+      })),
+      treinoCount: s.treinos.length + (s.treinos.length === 1 ? ' material' : ' materiais'),
+      noTreinos: s.treinos.length === 0,
+      treinos: s.treinos.map((t, i) => ({
+        titulo: t.titulo, nota: t.nota || t.quando, link: t.link, tipo: t.tipo,
+        tagBg: t.tipo === 'Vídeo do YouTube' ? '#12090A' : '#171719',
+        tagFg: t.tipo === 'Vídeo do YouTube' ? '#FF5252' : '#B9B9BE',
+        remove: () => {
+          if (s.role === 'vendedor') { this.flash('Apenas gestores editam os treinamentos.'); return; }
+          this.setState({treinos: s.treinos.filter((_, j) => j !== i)}); this.flash('Material removido.');
+        }
+      })),
+      navHome: navc('home'), navCrm: navc('crm'), navLeads: navc('leads'), navMeta: navc('meta'), navPerfil: navc('perfil'),
+      goHome: () => this.setState({tab: 'home'}), goCrm: () => this.setState({tab: 'crm'}), goLeads: () => this.setState({tab: 'leads'}),
+      goMeta: () => this.setState({tab: 'meta'}), goPerfil: () => this.setState({tab: 'perfil'}),
+
+      hasGoal: s.goal > 0,
+      metaLabel: soVendedor ? 'Minha meta' : 'Meta do mês',
+      metaAtual: fmt(faturamento), metaAlvo: s.goal ? fmt(s.goal) : '—', metaPct: pct + '%',
+      metaResto: s.goal ? 'Faltam ' + fmt(Math.max(0, s.goal - faturamento)) + ' para fechar o mês.' : '',
+      podeMeta: s.email === DONO,
+      mostrarDefinirMeta: !s.goal && s.email === DONO,
+      openGoal: () => {
+        if (s.email !== DONO) { this.flash('Apenas o dono define a meta.'); return; }
+        this.openSheet('goal');
+      },
+      kpiLeads: String(abertos.length), kpiPipeline: fmt(pipelineValor), kpiVendas: String(sales.length),
+      kpiConv: leads.length ? Math.round(sales.length / leads.length * 100) + '%' : '—',
+      comissaoTotal: fmt(comissao), ticketMedio: sales.length ? fmt(Math.round(faturamento / sales.length)) : '—',
+
+      followToday: abertos.slice(0, 5).map(l => ({
+        nome: l.nome, sub: l.proxima, dot: tempColor(l.temp),
+        hora: l.parado > 3 ? l.parado + 'd parado' : l.etapa,
+        horaCor: l.parado > 3 ? RED : '#8A8A90', open: () => this.assumirLead(l.id)
+      })),
+      followCount: abertos.length ? String(abertos.length) + ' em aberto' : '',
+      noFollow: abertos.length === 0,
+      hasStale: stale.length > 0,
+      alertTitle: stale.length + (stale.length === 1 ? ' lead parado há mais de 3 dias.' : ' leads parados há mais de 3 dias.'),
+
+      etapas: ETAPAS.map(e => {
+        const on = s.etapa === e;
+        return {nome: e, count: String(leads.filter(l => l.etapa === e).length), bg: on ? '#fff' : '#0C0C0E',
+          fg: on ? '#000' : '#B9B9BE', bd: on ? '#fff' : 'rgba(255,255,255,.11)', select: () => this.setState({etapa: e})};
+      }),
+      pipelineTotal: fmt(pipelineValor),
+      pipelineEmpty: stageLeads.length === 0,
+      pipelineCards: stageLeads.map(l => ({
+        nome: l.nome, valor: l.valor ? fmt(l.valor) : '—', produto: l.produto || 'Produto a definir',
+        vendedor: l.vendedor || 'Sem responsável', dot: tempColor(l.temp), proxima: l.proxima,
+        parado: l.parado === 0 ? 'ativo hoje' : l.parado + ' dias parado',
+        paradoCor: l.parado > 3 ? RED : '#5E5E64', open: () => this.assumirLead(l.id)
+      })),
+
+      query: s.query, setQuery: e => this.setState({query: e.target.value}),
+      leadsCount: leads.length ? filtered.length + ' de ' + leads.length : '',
+      leadsEmpty: filtered.length === 0,
+      leadsEmptyTitle: leads.length ? (s.tempFilter === 'Meus leads' ? 'Você ainda não assumiu nenhum lead.' : 'Nenhum lead encontrado.') : 'Nenhum lead ainda.',
+      leadsEmptySub: leads.length ? (s.tempFilter === 'Meus leads' ? 'Toque em um lead disponível para assumir o atendimento.' : 'Ajuste a busca ou o filtro.') : 'Crie o primeiro lead ou importe sua planilha de prospecção.',
+      tempFilters: ['Meus leads','Disponíveis','Todos','Quente','Morno','Frio'].map(t => {
+        const on = s.tempFilter === t;
+        return {nome: t, bg: on ? '#fff' : '#0C0C0E', fg: on ? '#000' : '#B9B9BE', bd: on ? '#fff' : 'rgba(255,255,255,.11)',
+          select: () => this.setState({tempFilter: t})};
+      }),
+      leadRows: filtered.map(l => ({
+        nome: l.nome,
+        sub: [l.vendedor ? (meuLead(l) ? 'Você atende' : l.vendedor) : 'Disponível', l.etapa].filter(Boolean).join(' · '),
+        valor: l.valor ? fmt(l.valor) : '—', temperatura: l.temp, dot: tempColor(l.temp),
+        iniciais: initials(l.nome), open: () => this.assumirLead(l.id)
+      })),
+
+      ranking: ranking.map((r, i) => ({
+        nome: r.nome, valor: fmt(r.valor), vendas: r.n + (r.n === 1 ? ' venda' : ' vendas'), pos: String(i + 1),
+        posCor: i === 0 ? RED : '#5E5E64', bd: i === 0 ? 'rgba(255,30,30,.35)' : 'rgba(255,255,255,.09)'
+      })),
+      rankingEmpty: ranking.length === 0,
+
+      pushAtivo: !!(s.push && s.push.ativo),
+      pushLabel: (s.push && s.push.ativo) ? '🟢 Notificações ativadas' : '⚪ Notificações desativadas',
+      pushSub: !s.push ? 'Verificando…'
+        : !s.push.suportado ? 'Este navegador não suporta notificações.'
+        : s.push.precisaInstalar ? 'No iPhone: Compartilhar → Adicionar à Tela de Início, depois volte aqui.'
+        : s.push.bloqueado ? 'Bloqueadas nos ajustes do navegador. Libere e tente de novo.'
+        : s.push.ativo ? 'Este aparelho recebe avisos mesmo com o app fechado.'
+        : 'Ative para receber vendas e leads neste aparelho.',
+      pushBotao: (s.push && s.push.ativo) ? 'Desativar neste aparelho' : 'Ativar notificações',
+      pushTrackBg: (s.push && s.push.ativo) ? RED : 'rgba(255,255,255,.14)',
+      togglePush: () => this.togglePush(),
+
+      settings: [
+        {k: 'soundOn', n: 'Som de venda aprovada', sub: 'Toca no seu aparelho a cada venda da equipe.'},
+        {k: 'notifOn', n: 'Notificações', sub: 'Leads, vendas e acessos.'},
+        {k: 'novidadesOn', n: 'Novidades e promoções', sub: 'Produtos e campanhas da empresa.'},
+        {k: 'treinoOn', n: 'Novos treinamentos', sub: 'Avisos de episódios publicados.'}
+      ].map(o => {
+        const on = s[o.k] !== false;
+        return {nome: o.n, sub: o.sub, trackBg: on ? RED : 'rgba(255,255,255,.14)', justify: on ? 'flex-end' : 'flex-start',
+          toggle: () => this.setState({[o.k]: !on}, () => {
+            if (o.k === 'soundOn' && !on) { this.playSaleSound(); this.flash('Som de venda ativado — é este aqui.'); }
+          })};
+      }),
+
+      accessOpen: s.accessOpen,
+      openAccess: () => this.setState({accessOpen: true}),
+      closeAccess: () => this.setState({accessOpen: false}),
+      openNovoMembro: () => this.openSheet('membro'),
+      equipeCount: s.equipe.length + (s.equipe.length === 1 ? ' pessoa' : ' pessoas'),
+      semEquipe: s.equipe.length === 0,
+      equipe: s.equipe.map(m => {
+        const cargo = String(m.cargo).toLowerCase();
+        const eu = m.email === s.email;
+        return {
+          nome: m.nome || m.email.split('@')[0], email: m.email, iniciais: initials(m.nome || m.email),
+          cargoLabel: CARGOS[cargo] || cargo,
+          tagBg: cargo === 'admin' ? '#12090A' : '#171719',
+          tagFg: cargo === 'admin' ? '#FF5252' : '#B9B9BE',
+          statusLabel: m.ativo ? 'Ativo' : 'Desativado',
+          statusCor: m.ativo ? '#3FBF6A' : '#77777C',
+          podeEditar: s.role === 'admin' && !eu,
+          editar: () => { this.setState({membroAlvo: m}); this.openSheet('cargo'); },
+          alternar: () => {
+            if (s.role !== 'admin' || eu) return;
+            this._eq.atualizarMembro(m.email, {ativo: !m.ativo}).then(({error}) => {
+              if (error) { this.flash(this._sb.traduzErro(error)); return; }
+              this.notify('STATUS DE ACESSO', m.email + (m.ativo ? ' foi desativado.' : ' foi reativado.'), 'status', 'gestores');
+              this.flash(m.ativo ? 'Acesso desativado.' : 'Acesso reativado.');
+              this.initEquipe();
+            });
+          }
+        };
+      }),
+      importOpen: s.importOpen, importError: s.importError,
+      importPick: s.importStage === 'pick', importReview: s.importStage === 'review',
+      importRunning: s.importStage === 'running', importFinished: s.importStage === 'done',
+      podeImportar: s.role === 'admin',
+      openImport: () => {
+        if (s.role !== 'admin') { this.flash('Apenas o administrador importa planilhas.'); return; }
+        this.setState({importOpen: true, importStage: 'pick', importError: null, importDone: 0, importLog: []});
+      },
+      closeImport: () => { clearInterval(this._imp); this.setState({importOpen: false, tab: 'leads'}); },
+      resetImport: () => this.setState({importStage: 'pick', importError: null}),
+      onFile: e => {
+        const file = e.target.files && e.target.files[0]; if (!file) return;
+        const r = new FileReader();
+        r.onload = () => this.parseCsv(r.result, file.name);
+        r.onerror = () => this.setState({importError: 'Não foi possível ler o arquivo.'});
+        r.readAsText(file);
+      },
+      startImport: () => this.runImport(),
+      importFile: s.importFile, importRows: String(s.importRows), importMap: s.importMap,
+      importValid: String(s.importQueue.length), importDup: String(s.importDup), importBad: String(s.importBad),
+      importDone: String(s.importDone),
+      importPct: (s.importQueue.length ? Math.round(s.importDone / s.importQueue.length * 100) : 0) + '%',
+      importLast: s.importLast, importLog: s.importLog,
+      importSkipped: (s.importDup + s.importBad) > 0 ? s.importDup + ' duplicados e ' + s.importBad + ' inválidos foram ignorados.' : 'Nenhuma linha descartada.',
+
+      leadOpen: !!lead,
+      leadNome: lead ? lead.nome : '',
+      leadSub: lead ? [lead.empresa, lead.cidade].filter(Boolean).join(' · ') : '',
+      leadValor: lead ? (lead.valor ? fmt(lead.valor) : '—') : '',
+      leadEtapa: lead ? lead.etapa : '', leadTemp: lead ? lead.temp : '',
+      leadDot: lead ? tempColor(lead.temp) : GREY, leadProxima: lead ? lead.proxima : '',
+      leadVendedor: lead ? (lead.vendedor || 'Sem responsável') : '',
+      leadInfo: lead ? [{k:'WhatsApp',v:lead.tel || '—'},{k:'Instagram',v:lead.insta || '—'},{k:'Clínica / empresa',v:lead.empresa || '—'},
+        {k:'Segmento',v:lead.segmento || '—'},{k:'Cidade',v:lead.cidade || '—'},{k:'Origem',v:lead.origem || '—'},
+        {k:'Produto',v:lead.produto || '—'},{k:'Responsável',v:lead.vendedor || '—'},
+        {k:'Observação',v:lead.obs || '—'}] : [],
+      leadHist: lead ? lead.hist.map(h => ({titulo: h[0], data: h[1], cor: h[2]})) : [],
+      closeLead: () => this.setState({leadId: null}),
+      actWhats: () => {
+        if (!lead || !lead.tel) { this.flash('Sem número cadastrado.'); return; }
+        const d = onlyDigits(lead.tel);
+        const full = d.length <= 11 ? '55' + d : d;
+        const msg = encodeURIComponent('Olá' + (lead.nome ? ', ' + lead.nome.split(' ')[0] : '') + '! Aqui é ' + (nome || 'da Todos Temos 18') + '.');
+        window.open('https://wa.me/' + full + '?text=' + msg, '_blank');
+      },
+      actCall: () => {
+        if (!lead || !lead.tel) { this.flash('Sem número cadastrado.'); return; }
+        window.open('tel:' + onlyDigits(lead.tel), '_self');
+      },
+
+      notifsOpen: s.notifsOpen, noNotifs: s.notifs.length === 0,
+      openNotifs: () => {
+        const ids = s.notifs.map(n => n.id);
+        this.setState({notifsOpen: true});
+        if (this._eq && ids.length) {
+          this._eq.marcarTodasLidas(ids).then(() => {
+            const l = Object.assign({}, this.state.lidas);
+            ids.forEach(id => { l[id] = true; });
+            this.setState({lidas: l});
+          });
+        }
+      },
+      closeNotifs: () => this.setState({notifsOpen: false}),
+      notifs: s.notifs.map(n => {
+        const nova = !s.lidas[n.id] && n.autor_id !== s.vendedorId;
+        const forte = n.tipo === 'venda' || n.tipo === 'venda_cancelada' || n.tipo === 'meta' || n.tipo === 'status';
+        return {
+          titulo: n.titulo, texto: n.descricao,
+          quando: n.created_at ? new Date(n.created_at).toLocaleString('pt-BR') : '',
+          autor: n.autor_nome || n.autor_email || '',
+          dot: forte ? RED : '#5E5E64',
+          bg: nova ? '#101012' : '#09090A',
+          bd: nova && forte ? 'rgba(255,30,30,.3)' : 'rgba(255,255,255,.08)',
+          marcar: () => {
+            if (!this._eq || s.lidas[n.id]) return;
+            this._eq.marcarLida(n.id);
+            const l = Object.assign({}, s.lidas); l[n.id] = true;
+            this.setState({lidas: l});
+          }
+        };
+      }),
+
+      sheetOpen: !!sh, sheetTitle: sh ? sh.title : '', sheetSub: sh ? sh.sub : '', sheetCta: sh ? sh.cta : '',
+      sheetFields: sh ? sh.fields.map(f => ({label: f.label, ph: f.ph, value: s.form[f.k] || '',
+        mode: /R\$|%|whats|telefone/i.test(f.label) ? 'decimal' : 'text',
+        onChange: setField(f.k)})) : [],
+      sheetHasChips: !!(sh && sh.chips), chipsLabel: sh && sh.chipsLabel ? sh.chipsLabel : '',
+      sheetHasChips2: !!(sh && sh.chips2), chips2Label: sh && sh.chips2Label ? sh.chips2Label : '',
+      sheetChips2: sh && sh.chips2 ? sh.chips2.map(n => {
+        const on = s.chip2 === n;
+        return {nome: n, bg: on ? '#fff' : '#131316', fg: on ? '#000' : '#B9B9BE',
+          bd: on ? '#fff' : 'rgba(255,255,255,.11)', select: () => this.setState({chip2: n})};
+      }) : [],
+      sheetHasProdutos: !!(sh && sh.produtos) && (s.produtos || []).length > 0,
+      sheetProdutos: (sh && sh.produtos) ? (s.produtos || []).map(p => {
+        const on = s.produtoId === p.id;
+        return {nome: p.nome, taxa: !Number(p.comissao) ? '—' : (p.comissaoFixa ? fmt(p.comissao) : (Number(p.comissao) || 0) + '%'),
+          bg: on ? '#fff' : '#131316', fg: on ? '#000' : '#B9B9BE', bd: on ? '#fff' : 'rgba(255,255,255,.11)',
+          select: () => this.setState({produtoId: p.id})};
+      }) : [],
+      comissaoPreview: (() => {
+        if (!sh || !sh.produtos) return '';
+        const p = (s.produtos || []).find(x => x.id === s.produtoId);
+        if (!p) return 'Escolha o produto para calcular a comissão.';
+        const c = Number(p.comissao) || 0;
+        if (!c) return p.nome + ' não paga comissão.';
+        if (p.comissaoFixa) return 'Comissão fixa de ' + fmt(c) + ' por venda.';
+        const v = num(s.form.valor);
+        return v ? 'Comissão de ' + c + '%: ' + fmt(Math.round(v * c) / 100) : 'Comissão de ' + c + '% sobre o valor.';
+      })(),
+      sheetChips: sh && sh.chips ? this.chipList(sh.chips) : [],
+      sheetError: s.sheetError,
+      closeSheet: () => this.setState({sheet: null, sheetError: null}),
+      confirmSheet: () => this.confirm(),
+      openSale: () => this.openSheet('sale'), openActivity: () => this.openSheet('activity'),
+      openFollow: () => this.openSheet('follow'), openStage: () => this.openSheet('stage'), openNewLead: () => this.openSheet('newlead'),
+      openEditLead: () => this.openSheet('editlead'),
+      openApagarLead: () => this.openSheet('apagarlead'),
+      podeApagarLead: s.role === 'admin' || s.role === 'gerente',
+
+      celebrate: s.celebrate, saleValue: s.saleValue, saleCommission: s.saleCommission,
+      closeCelebrate: () => this.setState({celebrate: false}),
+      toast: s.toast
+    };
+  }
+}
+
+</script>
+</body>
+</html>

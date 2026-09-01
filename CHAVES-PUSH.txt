@@ -1,0 +1,28 @@
+CHAVES DO WEB PUSH — TT18
+Gerado em 2026-08-30T17:02:54.709Z
+
+Nao suba este arquivo para o GitHub. Adicione ao .gitignore.
+
+VAPID_PUBLIC_KEY   (ja gravada em supabase-config.js)
+BLerwrxgC2PZQswPu8G-jS9_MxaMj_FNDdjkfWo6DEVEmJpeUWA39fCTCPjUOlH4xxngp7rShd-VpSfDLvcU9C0
+
+VAPID_PRIVATE_KEY  (NUNCA no frontend — so como secret da Edge Function)
+lpthXWrD2he2-MHJfAk7qKcghTg2ZzgnInkyMTMSEUg
+
+PUSH_HOOK_SECRET   (ja gravado em push-backend.sql)
+lTo4gucbng4x_3JZzRHltiTYFfdtJksM
+
+--------------------------------------------------------------
+COMANDO UNICO — cole no terminal, na pasta do projeto:
+
+supabase functions deploy enviar-push --no-verify-jwt
+
+supabase secrets set \
+  VAPID_PUBLIC_KEY=BLerwrxgC2PZQswPu8G-jS9_MxaMj_FNDdjkfWo6DEVEmJpeUWA39fCTCPjUOlH4xxngp7rShd-VpSfDLvcU9C0 \
+  VAPID_PRIVATE_KEY=lpthXWrD2he2-MHJfAk7qKcghTg2ZzgnInkyMTMSEUg \
+  VAPID_SUBJECT=mailto:stanleykaue01@gmail.com \
+  PUSH_HOOK_SECRET=lTo4gucbng4x_3JZzRHltiTYFfdtJksM
+--------------------------------------------------------------
+
+Depois rode push-backend.sql no SQL Editor do Supabase (ja esta com o
+segredo do hook preenchido) e faca o push para o GitHub.

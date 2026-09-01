@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TODOS TEMOS 18 — Pense como dono</title>
+<meta name="theme-color" content="#000000">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="logo-mark.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="512x512" href="icon-512.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="18">
+<style>
+  html,body{margin:0;height:100%;background:#000;color:#fff;font-family:Archivo,'Helvetica Neue',sans-serif}
+  body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px}
+  a{color:#FF1E1E;text-decoration:none;font:600 13px/1 Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+  a:hover{color:#ff5252}
+</style>
+<script>
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', {scope: './'}).catch(function(){});
+  location.replace('TODOS%20TEMOS%2018.dc.html' + location.search);
+</script>
+</head>
+<body>
+<img src="logo-lockup.png" alt="Todos Temos 18" style="width:92px">
+<a href="TODOS%20TEMOS%2018.dc.html">Abrir o sistema</a>
+</body>
+</html>
